@@ -1,0 +1,117 @@
+﻿Date,Type,Amount,Currency,Account,To account,Category,Note
+2026-06-01,income,9500.00,AED,Example bank,,Salary,Salary
+2026-06-02,expense,3200.00,AED,Example bank,,Rent,Rent
+2026-06-05,expense,56.00,AED,Example bank,,Subscriptions,Video streaming
+2026-06-08,expense,21.00,AED,Example bank,,Subscriptions,Music
+2026-06-10,expense,299.00,AED,Example bank,,Bills,Internet
+2026-06-12,expense,380.01,AED,Example bank,,Bills,Electricity
+2026-06-03,expense,181.28,AED,Example bank,,Groceries,Weekly shop
+2026-06-08,expense,171.82,AED,Example bank,,Groceries,Weekly shop
+2026-06-13,expense,153.16,AED,Example bank,,Groceries,Weekly shop
+2026-06-18,expense,210.23,AED,Example bank,,Groceries,Weekly shop
+2026-06-23,expense,178.60,AED,Example bank,,Groceries,Weekly shop
+2026-06-04,expense,73.46,AED,Example bank,,Eating out,Dinner
+2026-06-09,expense,70.71,AED,Example bank,,Eating out,Dinner
+2026-06-14,expense,70.97,AED,Example bank,,Eating out,Dinner
+2026-06-19,expense,60.49,AED,Example bank,,Eating out,Dinner
+2026-06-24,expense,57.02,AED,Example bank,,Eating out,Dinner
+2026-06-15,expense,279.95,AED,Example bank,,Transport,Fuel
+2026-06-20,expense,178.12,AED,Example bank,,Shopping,Clothes
+2026-07-01,income,9500.00,AED,Example bank,,Salary,Salary
+2026-07-02,expense,3200.00,AED,Example bank,,Rent,Rent
+2026-07-05,expense,56.00,AED,Example bank,,Subscriptions,Video streaming
+2026-07-08,expense,21.00,AED,Example bank,,Subscriptions,Music
+2026-07-10,expense,299.00,AED,Example bank,,Bills,Internet
+2026-07-12,expense,402.82,AED,Example bank,,Bills,Electricity
+2026-07-03,expense,191.17,AED,Example bank,,Groceries,Weekly shop
+2026-07-08,expense,207.87,AED,Example bank,,Groceries,Weekly shop
+2026-07-13,expense,176.79,AED,Example bank,,Groceries,Weekly shop
+2026-07-18,expense,155.93,AED,Example bank,,Groceries,Weekly shop
+2026-07-23,expense,165.23,AED,Example bank,,Groceries,Weekly shop
+2026-07-04,expense,85.44,AED,Example bank,,Eating out,Dinner
+2026-07-09,expense,77.58,AED,Example bank,,Eating out,Dinner
+2026-07-14,expense,75.50,AED,Example bank,,Eating out,Dinner
+2026-07-19,expense,71.33,AED,Example bank,,Eating out,Dinner
+2026-07-24,expense,57.91,AED,Example bank,,Eating out,Dinner
+2026-07-15,expense,251.55,AED,Example bank,,Transport,Fuel
+2026-07-20,expense,309.24,AED,Example bank,,Shopping,Clothes
+2026-08-01,income,9500.00,AED,Example bank,,Salary,Salary
+2026-08-02,expense,3200.00,AED,Example bank,,Rent,Rent
+2026-08-05,expense,56.00,AED,Example bank,,Subscriptions,Video streaming
+2026-08-08,expense,21.00,AED,Example bank,,Subscriptions,Music
+2026-08-10,expense,299.00,AED,Example bank,,Bills,Internet
+2026-08-12,expense,380.70,AED,Example bank,,Bills,Electricity
+2026-08-03,expense,163.52,AED,Example bank,,Groceries,Weekly shop
+2026-08-08,expense,190.32,AED,Example bank,,Groceries,Weekly shop
+2026-08-13,expense,199.92,AED,Example bank,,Groceries,Weekly shop
+2026-08-18,expense,150.95,AED,Example bank,,Groceries,Weekly shop
+2026-08-23,expense,176.89,AED,Example bank,,Groceries,Weekly shop
+2026-08-04,expense,93.78,AED,Example bank,,Eating out,Dinner
+2026-08-09,expense,73.72,AED,Example bank,,Eating out,Dinner
+2026-08-14,expense,50.33,AED,Example bank,,Eating out,Dinner
+2026-08-19,expense,78.58,AED,Example bank,,Eating out,Dinner
+2026-08-24,expense,97.75,AED,Example bank,,Eating out,Dinner
+2026-08-15,expense,252.44,AED,Example bank,,Transport,Fuel
+2026-08-20,expense,330.28,AED,Example bank,,Shopping,Clothes
+2026-09-01,income,9500.00,AED,Example bank,,Salary,Salary
+2026-09-02,expense,3200.00,AED,Example bank,,Rent,Rent
+2026-09-05,expense,56.00,AED,Example bank,,Subscriptions,Video streaming
+2026-09-08,expense,21.00,AED,Example bank,,Subscriptions,Music
+2026-09-10,expense,299.00,AED,Example bank,,Bills,Internet
+2026-09-12,expense,381.12,AED,Example bank,,Bills,Electricity
+2026-09-03,expense,200.22,AED,Example bank,,Groceries,Weekly shop
+2026-09-08,expense,206.56,AED,Example bank,,Groceries,Weekly shop
+2026-09-13,expense,216.45,AED,Example bank,,Groceries,Weekly shop
+2026-09-18,expense,170.08,AED,Example bank,,Groceries,Weekly shop
+2026-09-23,expense,161.67,AED,Example bank,,Groceries,Weekly shop
+2026-09-04,expense,88.97,AED,Example bank,,Eating out,Dinner
+2026-09-09,expense,97.14,AED,Example bank,,Eating out,Dinner
+2026-09-14,expense,85.25,AED,Example bank,,Eating out,Dinner
+2026-09-19,expense,99.99,AED,Example bank,,Eating out,Dinner
+2026-09-24,expense,89.03,AED,Example bank,,Eating out,Dinner
+2026-09-15,expense,260.20,AED,Example bank,,Transport,Fuel
+2026-09-20,expense,201.01,AED,Example bank,,Shopping,Clothes
+2026-10-01,income,9500.00,AED,Example bank,,Salary,Salary
+2026-10-02,expense,3200.00,AED,Example bank,,Rent,Rent
+2026-10-05,expense,56.00,AED,Example bank,,Subscriptions,Video streaming
+2026-10-08,expense,21.00,AED,Example bank,,Subscriptions,Music
+2026-10-10,expense,299.00,AED,Example bank,,Bills,Internet
+2026-10-12,expense,416.93,AED,Example bank,,Bills,Electricity
+2026-10-03,expense,151.68,AED,Example bank,,Groceries,Weekly shop
+2026-10-08,expense,216.63,AED,Example bank,,Groceries,Weekly shop
+2026-10-13,expense,208.21,AED,Example bank,,Groceries,Weekly shop
+2026-10-18,expense,174.62,AED,Example bank,,Groceries,Weekly shop
+2026-10-23,expense,211.20,AED,Example bank,,Groceries,Weekly shop
+2026-10-04,expense,45.07,AED,Example bank,,Eating out,Dinner
+2026-10-09,expense,81.64,AED,Example bank,,Eating out,Dinner
+2026-10-14,expense,97.32,AED,Example bank,,Eating out,Dinner
+2026-10-19,expense,75.24,AED,Example bank,,Eating out,Dinner
+2026-10-24,expense,82.36,AED,Example bank,,Eating out,Dinner
+2026-10-15,expense,265.66,AED,Example bank,,Transport,Fuel
+2026-10-20,expense,320.61,AED,Example bank,,Shopping,Clothes
+2026-11-01,income,9500.00,AED,Example bank,,Salary,Salary
+2026-11-02,expense,3200.00,AED,Example bank,,Rent,Rent
+2026-11-05,expense,56.00,AED,Example bank,,Subscriptions,Video streaming
+2026-11-08,expense,21.00,AED,Example bank,,Subscriptions,Music
+2026-11-10,expense,299.00,AED,Example bank,,Bills,Internet
+2026-11-12,expense,512.00,AED,Example bank,,Bills,Electricity
+2026-11-03,expense,180.36,AED,Example bank,,Groceries,Weekly shop
+2026-11-08,expense,214.93,AED,Example bank,,Groceries,Weekly shop
+2026-11-13,expense,219.86,AED,Example bank,,Groceries,Weekly shop
+2026-11-18,expense,179.78,AED,Example bank,,Groceries,Weekly shop
+2026-11-23,expense,206.79,AED,Example bank,,Groceries,Weekly shop
+2026-11-04,expense,72.93,AED,Example bank,,Eating out,Dinner
+2026-11-06,expense,57.41,AED,Example bank,,Eating out,Dinner
+2026-11-08,expense,47.63,AED,Example bank,,Eating out,Dinner
+2026-11-10,expense,47.86,AED,Example bank,,Eating out,Dinner
+2026-11-12,expense,90.50,AED,Example bank,,Eating out,Dinner
+2026-11-14,expense,50.99,AED,Example bank,,Eating out,Dinner
+2026-11-16,expense,64.29,AED,Example bank,,Eating out,Dinner
+2026-11-18,expense,75.30,AED,Example bank,,Eating out,Dinner
+2026-11-20,expense,65.72,AED,Example bank,,Eating out,Dinner
+2026-11-22,expense,70.97,AED,Example bank,,Eating out,Dinner
+2026-11-24,expense,50.83,AED,Example bank,,Eating out,Dinner
+2026-11-26,expense,65.85,AED,Example bank,,Eating out,Dinner
+2026-11-28,expense,54.60,AED,Example bank,,Eating out,Dinner
+2026-11-15,expense,120.00,AED,Example bank,,Transport,Fuel
+2026-11-20,expense,90.00,AED,Example bank,,Shopping,Clothes
