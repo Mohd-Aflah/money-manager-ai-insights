@@ -1,5 +1,6 @@
 // The page. Copyright (c) 2026 Mohammed Aflah. MIT Licence.
 import { read, months, analyse, facts, money, show } from './money.js';
+import { forecast } from './forecast.js';
 const $ = (id) => document.getElementById(id),
   el = (t, c, ...k) => {
     const e = document.createElement(t);
@@ -9,9 +10,25 @@ const $ = (id) => document.getElementById(id),
   },
   label = (m, o = { month: 'long', year: 'numeric' }) =>
     new Date(m + '-01T00:00Z').toLocaleDateString('en', { ...o, timeZone: 'UTC' });
+const thisMonth = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+};
 let data = null,
   now = null,
   turn = 0;
+/** The estimate uses whole months only. The first month is left out, since an export may start part way through it. */
+function showForecast() {
+  const whole = months(data.list)
+      .slice(1)
+      .filter((m) => m < thisMonth()),
+    f = forecast(whole.map((m) => analyse(data.list, m).spent)),
+    m = (v) =>
+      new Intl.NumberFormat('en', { style: 'currency', currency: data.currency, maximumFractionDigits: 0 }).format(v);
+  $('next').textContent = f
+    ? `The month after ${label(whole.at(-1))} may cost about ${m(f.amount)}, going by ${f.name}. Tested on ${f.tests} earlier months, this was typically ${m(f.typicalMiss)} off, so allow for ${m(f.low)} to ${m(f.high)}.`
+    : 'An estimate for next month needs at least seven months of data.';
+}
 export function open(text, name) {
   try {
     data = read(text);
@@ -20,8 +37,7 @@ export function open(text, name) {
     return;
   }
   const all = months(data.list),
-    d = new Date(),
-    current = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`,
+    current = thisMonth(),
     whole = all.filter((m) => m < current);
   $('month').replaceChildren(
     ...all.toReversed().map((m) => {
@@ -34,6 +50,7 @@ export function open(text, name) {
   $('pick').hidden = false;
   $('msg').textContent = `Showing ${name}.`;
   draw();
+  showForecast();
 }
 function draw() {
   turn++;

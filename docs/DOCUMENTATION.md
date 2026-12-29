@@ -5,11 +5,12 @@
 | File | Purpose |
 |---|---|
 | `public/money.js` | Reads exports, works out figures, checks AI comments |
+| `public/forecast.js` | The estimate for next month |
 | `public/app.js` | The page |
 | `src/advise.js` | Asks the model |
 | `src/server.js` | Local web server |
 | `examples/example.csv` | Made-up example data |
-| `test/insights.test.js` | Tests |
+| `test/` | Tests |
 
 ## Getting your export
 
@@ -31,6 +32,10 @@ In Money Manager, open Settings and choose Export transactions (CSV) or Export b
 4. The page replaces the codes with formatted amounts.
 
 This guarantees the amounts are real. It cannot guarantee that the words around them are right.
+
+## How the estimate works
+
+It uses whole months only and leaves out the first month, which an export may start part way through. Two simple methods are tried: repeat the last month, or average the last three. Each one guesses every past month from the months before it, and the method that was closer on average is used. The page shows its typical miss, and a range as wide as its largest miss.
 
 ## Support
 

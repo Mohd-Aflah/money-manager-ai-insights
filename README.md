@@ -9,6 +9,7 @@ Opens an export from my Money Manager app, compares each category with its usual
 - Reads Money Manager's CSV export and JSON backup
 - Each category against the average of the three months before
 - Month-by-month spending and repeating payments
+- An estimate of next month's spending, with how far off it was on your own earlier months
 - Plain-language observations and practical steps
 - Any AI comment containing a number of its own is thrown away
 - Notes, dates and account names are never sent
@@ -45,6 +46,7 @@ More detail is in [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md).
 - It can say what changed, not why
 - Category names and totals are sent to Anthropic's API when you press Explain
 - "Usual" means the average of up to three months before, so it says little when you have only a month or two
+- The estimate needs seven months of data and cannot foresee one-off costs. Its range is the largest past miss, so a month can still fall outside it
 - A payment counts as repeating when its note matches once a month for three months or more and the amount barely changes
 - Not financial advice
 - The default model, Claude Opus 5.6, needs 30-day data retention on the API account

@@ -76,7 +76,7 @@ test('tips with invented numbers or codes are dropped', () =>
   ));
 test('the example file works', () => {
   const { list } = read(fs.readFileSync(new URL('../examples/example.csv', import.meta.url), 'utf8'));
-  assert.equal(months(list).length, 6);
+  assert.equal(months(list).length, 10);
   assert.ok(facts(analyse(list, '2026-11')).length < 80);
 });
 let reply,
