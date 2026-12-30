@@ -4,6 +4,7 @@
   "url": "https://insights.aflah.xyz/",
   "repo": "https://github.com/Mohd-Aflah/money-manager-ai-insights",
   "hue": 295,
+  "theme": "light",
   "note": "Your file is read in this browser. The example data is made up. Not financial advice.",
   "packages": ".",
   "out": "public",

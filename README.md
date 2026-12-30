@@ -94,7 +94,7 @@ The pages are built from this file and [docs/DOCUMENTATION.md](docs/DOCUMENTATIO
 
 ## Credits
 
-- Typeface [Public Sans](https://github.com/uswds/public-sans), SIL Open Font Licence, and icons from [Phosphor](https://phosphoricons.com), MIT
+- Typefaces: see `public/kit/FONTS.md`. Icons: [Phosphor](https://phosphoricons.com), MIT Licence
 - Export format: [Money Manager](https://github.com/Mohd-Aflah/Money-manager-showcase) by Mohammed Aflah
 - Free local model: [Ollama](https://github.com/ollama/ollama), MIT Licence, with [Ministral 3 3B](https://ollama.com/library/ministral-3:3b) by Mistral AI, Apache 2.0. Neither is included here
 - Paid AI model: [Claude API](https://platform.claude.com/docs) by Anthropic
