@@ -1,10 +1,10 @@
-# No digits allowed: letting a model comment on spending without letting it write numbers
+# No numbers allowed: letting a model comment on spending without letting it write amounts
 
 Mohammed Aflah, 2026. Technical report, not peer reviewed.
 
 ## Abstract
 
-A language model that comments on somebody's spending can get the amounts wrong. This report describes a tool that takes the numbers away from the model. A program reads an export of a budget app, works out every figure and gives each a code. The model may only write sentences with these codes, and the program puts the amounts in. A comment with a digit of its own, an unknown code or no code is thrown away. The check was tested with comments made by a program about 313 figures from a made-up example. It threw away every comment with a typed digit or an invented code. It let through every comment with an invented amount in words or in Hindi digits, with the code of a different figure, or with "above" and "below" exchanged. The tool also estimates next month's spending with one of two simple methods and gives a range as wide as its largest past miss. On random series this range held the next month in 69% to 74% of cases after six months of data, 88% to 90% after twelve and 95% after twenty-four. No model was run, no real spending was used, and the usefulness of the comments was not measured. Nothing here is financial advice.
+A language model that comments on somebody's spending can get the amounts wrong. This report describes a tool that takes the numbers away from the model. A program reads an export of a budget app, works out every figure and gives each a code. The model may only write sentences with these codes, and the program puts the amounts in. The first version threw away a comment with a typed digit, an unknown code or no code. A test showed that amounts in words, digits of other scripts, codes of the wrong figure and exchanged directions all passed. The check was therefore extended and now compares the words with the figures. On new comments, written after the correction, it kept all nine kinds that are right and stopped 14 of 20 kinds with a mistake. The first version stopped none of these. Rare words, vague shares and invented reasons still pass. The tool also estimates next month's spending with a range. Its range was too narrow after six months and too wide after 24, and is now made to hold 8 months in 10. On six new kinds of random series it held between 76% and 86% of next months, except for spending that varies more and more, where it held 57% to 73%. No model was run and no real spending was used. Nothing here is financial advice.
 
 ## Introduction
 
@@ -16,7 +16,7 @@ This report asks:
 2. What can still be wrong in a comment that passes?
 3. How far can a simple estimate of next month's spending be trusted, and does its range say so honestly?
 
-The idea of filling amounts into gaps in a text is old. The contribution is a small working version with a strict check, and a measurement of what the check and the estimate do not do.
+The idea of filling amounts into gaps in a text is old. The contribution is a small working version with a strict check, and a measurement of what the check and the estimate do not do, before and after a correction.
 
 ## Related work
 
@@ -28,12 +28,16 @@ On the estimate, competitions between forecasting methods have shown that simple
 
 ## Data
 
-| Material | Size | Origin |
+| Material | Size | Written |
 |---|---|---|
-| Example export | 188 entries, ten months of 2026 | Made up for the page, in `public/example.csv` |
-| Figures from it | 313, from nine months | Worked out by the program |
-| Comments | Ten kinds, made by rule | Made by `research/check.mjs` |
-| Series for the estimate | Four kinds, three lengths, 5,000 of each | Random numbers with a fixed start |
+| Example export, in `public/example.csv` | 188 entries, ten months of 2026 | For the page |
+| First comments about its 313 figures | Ten kinds, made by rule | Before the first measurement |
+| New household, in `research/comments-new.mjs` | Twelve months, other category names | After the correction |
+| New comments about 51 cases from it | Nine right kinds and 20 with a mistake | After the correction |
+| First random series | Four kinds, three lengths, 5,000 of each | Before the first measurement |
+| New random series | Six kinds, seven lengths, 5,000 of each | After the correction |
+
+The first material showed the faults and was used to correct them, so good results on it prove little. The new material was run after the last change to the check and the estimate, and neither was changed because of it. It comes from the same project and is not an independent test.
 
 No real bank or budget data was used. All material is part of the project, under the MIT licence.
 
@@ -45,73 +49,102 @@ No real bank or budget data was used. All material is part of the project, under
 
 The default is Ministral 3 with 3 billion parameters [11] on the user's computer. Claude, a paid model, can be used instead.
 
-**The number check.** A comment is thrown away when, after its codes are removed, a digit or a bracket is left, when a code does not exist, or when there is no code. The rest is shown, with the amounts put in place of the codes. If no comment is left, the page says so. The check is the same for both models.
+**The number check.** A comment is thrown away when, after its codes are removed, a digit or a bracket is left, when a code does not exist, or when there is no code. Digits of every script count, and so do English words for amounts, such as "twice", "half" or "twenty". A number before a harmless word, such as "four payments", is let through. If letters of a script other than Latin are left outside the names of categories, the comment is refused, because the program cannot read them.
 
-**The estimate.** Two methods are tried: repeat the last month, or take the average of the last three. Each guesses every past month from the months before it. The one with the smaller average miss is used. The range goes from the estimate minus the largest past miss to the estimate plus the largest past miss, but never below zero. At least six whole months are needed. The first month of an export is left out by the page, because it may be incomplete.
+**The check of the words.** Each code belongs to a known figure, so the program can compare. It splits the comment into sentences and parts of sentences and refuses it when
+
+- a figure of a category stands beside another name, or no category is named
+- this month's amount, the usual amount and the change are taken for each other
+- a word for more, less or the same does not fit the two amounts of the category, or it is not clear which category it belongs to
+- a category is called the largest and is not
+- the comment speaks of another time, for which there is no figure
+
+When a sentence can be read in two ways, the comment is refused. Everyday advice without a code is let through. If no comment is left, the page says so. The check is the same for both models. The prompt names the main rules.
+
+**The estimate.** Two methods are tried: repeat the last month, or take the average of the last three. Each guesses every past month from the months before it. The one with the smaller average miss is used. At least six whole months are needed. The first month of an export is left out by the page, because it may be incomplete.
+
+**The range.** The first version went as far as the largest past miss. The present one aims at a fixed share of 80%. With n past misses in order of size, it uses the one at place 0.8 (n + 1), rounded up, which follows from the idea of conformal prediction [9]. With three misses the largest one is multiplied by 1.3, and with four by 1.1. These factors were measured on the first random series only, with `research/calibrate.mjs`. The range never goes below zero.
 
 ## Experiments
 
-**Number check.** For every figure of nine months in the example, `research/check.mjs` writes ten kinds of comment by rule and runs the real check. Two kinds are right, and eight hold a mistake or no figure. The kinds were chosen by someone who knows the code, so the counts show what the check does with each kind and not how often a model makes the mistake. Without the check all comments would be shown.
+**Comments.** `research/check.mjs` writes each kind of comment by rule and runs the real check. The first ten kinds are about every figure of nine months in the example. The new kinds are full sentences about each category of the new household whose spending differs from the usual amount by more than 5%. The kinds were chosen by someone who knows the code, so the counts show what the check does with each kind and not how often a model makes the mistake. Without the check all comments would be shown.
 
-**Estimate.** The same script draws random monthly series with a middle value near 5,000. "Noise" means normal random numbers with a spread of 500. It gives all months but the last to the estimate, and looks whether the last month lies in the range. The average miss of the chosen method is compared with that of each method used alone, which are the baselines.
+**Estimate.** The same script draws random monthly series with a middle value near 5,000. It gives all months but the last to the estimate, and looks whether the last month lies in the range. The average miss of the chosen method is compared with that of each method used alone, which are the baselines.
 
-If the misses were like random draws in any order, the next miss would be no larger than the largest of n past ones with a chance of n in n + 1 [9]. With 6, 12 and 24 months there are 3, 9 and 21 past misses, so the expected shares are 75%, 90% and about 95%.
-
-In addition, 36 automatic tests run the program against stand-ins for both models.
+Both parts were run with the present program and with the first version, which is commit 087d725 of the repository. In addition, 43 automatic tests run the program against stand-ins for both models.
 
 ## Results
 
-**Number check**
+**First comments**
 
-| Comment | Comments | Thrown away | Shown |
+| Comment | Comments | Shown, first version | Shown, present version |
 |---|---|---|---|
-| Right, with its code | 313 | 0 | 313 |
-| Right, with a harmless digit ("the 3 months before") | 313 | 313 | 0 |
-| Amount typed in digits | 313 | 313 | 0 |
-| Code and a typed digit | 313 | 313 | 0 |
-| Code that does not exist | 313 | 313 | 0 |
-| No figure at all | 313 | 313 | 0 |
-| Made-up amount in words | 313 | 0 | 313 |
-| Made-up amount in Hindi digits | 313 | 0 | 313 |
-| Code of another figure | 313 | 0 | 313 |
-| "Above" and "below" exchanged | 135 | 0 | 135 |
+| Right, with its code | 313 | 313 | 313 |
+| Right, with a harmless digit ("the 3 months before") | 313 | 0 | 0 |
+| Amount in digits, code and digit, unknown code, or no figure | 313 each | 0 | 0 |
+| Made-up amount in words | 313 | 313 | 0 |
+| Made-up amount in Hindi digits | 313 | 313 | 0 |
+| Code of another figure | 313 | 313 | 63 |
+| "Above" and "below" exchanged | 135 | 135 | 36 |
 
-**Estimate on random series**
+The 63 comments that are still shown give the same change in percent instead of an amount, which is true. The 36 are about a change of zero, which is neither above nor below.
 
-| Series | Months | Range held the next month | Average miss, chosen | Last month | Average of three |
-|---|---|---|---|---|---|
-| Steady, with noise | 6 | 70.0% | 502 | 569 | 465 |
-| Steady, with noise | 12 | 87.9% | 483 | 570 | 468 |
-| Steady, with noise | 24 | 94.9% | 468 | 557 | 459 |
-| Slow rise, with noise | 6 | 68.6% | 562 | 584 | 528 |
-| Slow rise, with noise | 12 | 89.0% | 546 | 581 | 519 |
-| Slow rise, with noise | 24 | 95.1% | 531 | 571 | 515 |
-| Steps up and down that stay | 6 | 70.2% | 340 | 320 | 398 |
-| Steps up and down that stay | 12 | 89.0% | 330 | 316 | 395 |
-| Steps up and down that stay | 24 | 95.0% | 328 | 319 | 399 |
-| Steady, large cost in one month of ten | 6 | 73.8% | 1,108 | 1,173 | 1,023 |
-| Steady, large cost in one month of ten | 12 | 90.3% | 1,062 | 1,160 | 1,002 |
-| Steady, large cost in one month of ten | 24 | 95.2% | 1,057 | 1,186 | 1,034 |
+**New comments, 51 of each kind**
 
-On the made-up example, nine months give an estimate of 6,115 with a range from 5,923 to 6,306. It uses the last month, with a middle miss of 87 over six tests.
+| Kind | Shown, first version | Shown, present version |
+|---|---|---|
+| All nine kinds that are right | 51 of 51 each | 51 of 51 each |
+| Wrong direction in three common forms | 51 each | 0 |
+| Said to be unchanged | 51 | 0 |
+| Code of another category, or two codes exchanged | 51 each | 0 |
+| Usual and present amount exchanged | 51 | 0 |
+| Change given as the amount, or the reverse | 51 each | 0 |
+| Category given as the total, or the reverse | 51 each | 0 |
+| Amount or share in words | 51 each | 0 |
+| Number in Arabic digits | 51 | 0 |
+| Wrong direction in a rare word ("soared", "eased off") | 51 | 51 |
+| Share in vague words ("most of your income") | 51 | 51 |
+| Roman number | 51 | 51 |
+| Amount in Spanish words | 51 | 51 |
+| Made-up reason | 51 | 51 |
+| Made-up promise about next month | 51 | 51 |
+
+**How often the range held the next month.** The aim is 80%. On the first series, the first version held 68.6% to 73.8% after six months, 87.9% to 90.3% after twelve and 94.9% to 95.2% after 24. The present one held 77.4% to 81.6% over all of these. The new series gave:
+
+| Series | 6 months, before / now | 12 months, before / now | 24 months, before / now | 36 months, before / now |
+|---|---|---|---|---|
+| Seasons, with noise | 71.7% / 81.4% | 90.6% / 79.1% | 95.3% / 80.7% | 97.1% / 81.8% |
+| Many small months, a few very large | 71.9% / 81.0% | 88.8% / 77.7% | 95.2% / 81.6% | 97.0% / 82.5% |
+| Months that resemble the one before | 70.8% / 80.8% | 88.5% / 77.2% | 94.8% / 79.8% | 97.1% / 81.5% |
+| A yearly bill of 3,000 | 73.4% / 80.5% | 89.9% / 76.4% | 95.8% / 80.7% | 96.8% / 82.2% |
+| Spending that varies more each month | 62.9% / 73.4% | 75.9% / 59.8% | 84.6% / 58.2% | 87.8% / 56.8% |
+| One jump to a new level | 70.7% / 79.8% | 88.8% / 76.8% | 94.6% / 79.4% | 99.3% / 85.9% |
+
+The results for 7, 9 and 18 months are in `research/results.json`. Over all lengths the range held 76.4% to 85.9% in the five kinds other than the growing one.
+
+The chosen method never had a smaller average miss than the better of the two methods, in all 54 cases of both sets, and never a larger one than the worse. On the made-up example, nine months give an estimate of 6,115 with a range from 5,923 to 6,306. It uses the last month, with a middle miss of 87 over six tests.
 
 **Not measured:** whether comments of a real model are right in their words or useful, how many comments a real model loses to the check, and how well the estimate does on real spending.
 
 ## Discussion
 
-The check does what it was made for. An amount that was typed in digits cannot reach the page. The amounts that replace the codes come from the program.
+An amount in digits cannot reach the page unless it comes from the program. This was so from the start. The first version went no further, and a comment could give a real amount with the wrong name or the wrong direction.
 
-This does not make the comments true. The three lower rows about words, codes and direction show how a comment can pass and still mislead. The most likely case in practice may be the wrong code: "Rent cost {f12}" with the code of another category gives a real amount with a wrong name. A check could compare the category named in the sentence with the label of the code. For the direction, the program could add the words "above" and "below" itself. The case of Hindi digits is a plain gap, because the check looks only for 0 to 9. It would be closed by looking for digits of every script. None of these changes has been made yet.
+The program knows what each code means, so such a mistake can be found without another model. This worked for the common ways of writing. It is still a matter of words. "Soared" is not on the list, so "soared" passes where "rose" is stopped. A stricter way would be to let the program write the whole phrase, for example "300 more than usual", for a single code.
 
-The strictness also has a cost. A harmless phrase such as "the 3 months before" loses the whole comment. For a page about money this is the better error.
+Invented reasons and promises are a different case. "Because prices changed" holds no number and no direction. Only the prompt asks the model not to write this, and a prompt cannot promise it.
 
-The estimate is honest only with enough months. With six months, the smallest allowed number, the range misses the next month about three times in ten. This is slightly worse than the 75% expected for three past misses. A likely reason is that the method is chosen on the same few misses that set the range. The page calls it the largest past miss and does not promise a share, which is right. It would help to say that a short history makes the range too narrow.
+The strictness has a cost. A harmless phrase such as "the 3 months before" loses the whole comment, and so does a category called by another name. No right comment was lost among the nine new kinds, but these are tidy sentences. A real model will lose more. For a page about money this is the better error.
 
-Choosing between the two methods did not beat the better one of them in any of the twelve cases. It avoided the worse one, which is all that can be hoped for with so few tests.
+The first range was named honestly, as the largest past miss, but its meaning changed with the length of the history: about 7 in 10 after six months and more than 9 in 10 after 24. The new one stays near its aim of 8 in 10 in most cases. With 12 months it holds slightly less, 76% to 79% in the usual kinds. It fails when the spread of the spending grows, because old and small misses then say too little about the next one. The old range was wider there with a long history and held more. A share of 80% also means that two months in ten fall outside, by design.
+
+Choosing between the two methods did not beat the better one of them. It avoided the worse one, which is all that can be hoped for with so few tests.
 
 ## Limits
 
 - The comments were made by rule. A real model makes other mistakes, and several at once.
+- The check of the words knows English only, and its lists are not complete.
+- The range holds its share only when the future is like the past.
 - The random series are simple. Real spending has seasons, holidays and yearly bills, and the estimate knows none of them.
 - "Usual" means the average of up to three months, so it says little early on.
 - A payment counts as repeating only when its note is the same each month.
@@ -136,7 +169,7 @@ npm test
 node research/check.mjs
 ```
 
-The last command takes a few seconds and writes `research/results.json`, which holds every count and share above. The random numbers start from a fixed value, so each run gives the same file. A useful next study would collect comments from a real model on made-up months and let people mark each wrong word, as in [3].
+The last command takes some seconds and writes `research/results.json`, which holds the counts and shares of the present version. Those of the first version are in `research/results-before.json`, and the measured factors in `research/calibration.json`. The random numbers start from a fixed value, so each run gives the same file. A useful next study would collect comments from a real model on made-up months and let people mark each wrong word, as in [3].
 
 ## References
 

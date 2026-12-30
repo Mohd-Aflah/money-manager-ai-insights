@@ -38,14 +38,24 @@
 <ol>
 <li><code>facts()</code> gives each figure a code.</li>
 <li>The model writes sentences such as &quot;Eating out cost {f12} this month&quot;.</li>
-<li><code>refused()</code> finds, and <code>trusted()</code> drops, any comment with an unknown code, no code, or a digit the model typed itself.</li>
+<li><code>refused()</code> finds, and <code>trusted()</code> drops, any comment with an unknown code, no code, a digit of any script, or an amount in English words such as &quot;twice&quot; or &quot;twenty&quot;. Numbers before a word such as &quot;months&quot; or &quot;payments&quot; are let through.</li>
+<li><code>misfit()</code> compares the words with the figures, as listed below.</li>
 <li>The page replaces the codes with formatted amounts.</li>
 </ol>
 <p>The same check runs on the comments of the local model and of Claude.</p>
-<p>This guarantees that an amount put in for a code is real. It cannot guarantee that the words around it are right. A number written in words or in the digits of another script passes, and so does a real code used for the wrong thing.</p>
+<p><code>misfit()</code> throws a comment away when</p>
+<ul>
+<li>a figure of a category stands beside another name, or beside none</li>
+<li>the usual amount is shown as this month&#39;s, or a change as the whole amount, or the other way round</li>
+<li>a word such as &quot;more&quot;, &quot;fell&quot; or &quot;steady&quot; does not fit the figures, or it is not clear what it belongs to</li>
+<li>a category is called the largest and is not</li>
+<li>it speaks of last month or last year, for which the model has no figure</li>
+</ul>
+<p>This guarantees that an amount put in for a code is real. It cannot guarantee that every word around it is right. The word lists are English and not complete, and a reason or a promise that the model invents is not noticed. <code>research/check.mjs</code> counts what passes.</p>
 
 <h2 id="how-the-estimate-works">How the estimate works</h2>
-<p>It uses whole months only and leaves out the first month, which an export may start part way through. Two simple methods are tried: repeat the last month, or average the last three. Each one guesses every past month from the months before it, and the method that was closer on average is used. The page shows its typical miss, and a range as wide as its largest miss.</p>
+<p>It uses whole months only and leaves out the first month, which an export may start part way through. Two simple methods are tried: repeat the last month, or average the last three. Each one guesses every past month from the months before it, and the method that was closer on average is used. The page shows its typical miss.</p>
+<p>The range is made to hold about 8 next months in 10. Its width is the past miss that a new one should stay under with this share. With only three or four past misses even the largest is too small, so it is multiplied by 1.3 or 1.1. These two numbers come from made-up series (<code>research/calibrate.mjs</code>). The share is right only when spending goes on as before.</p>
 
 <p class="next"><a href="../run/">Back: Run it</a><a href="../code/">Next: Code and tests</a></p>
 </article>

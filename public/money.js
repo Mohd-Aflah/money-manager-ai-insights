@@ -1,4 +1,5 @@
 // Reads Money Manager exports and works out every figure. Copyright (c) 2026 Mohammed Aflah. MIT Licence.
+import { mask, misfit } from './claims.js';
 export function parseCsv(text) {
   const rows = [[]];
   let cell = '',
@@ -183,20 +184,32 @@ export function facts(a) {
 export const money = (v, currency) => new Intl.NumberFormat('en', { style: 'currency', currency }).format(v);
 export const show = (f, currency) =>
   f.kind === 'percent' ? f.value + '%' : f.kind === 'count' ? String(f.value) : money(f.value, currency);
+/** Words that say how much. A plain number is let through before a word such as "months", and a quarter as part of a year. */
+const COUNTED =
+    '(?:whole |full |last |past |earlier )?(?:days?|weeks?|months?|years?|meals?|evenings?|categories|payments|things|steps|ways)',
+  AMOUNT = new RegExp(
+    '\\b(?:hundreds?|thousands?|millions?|billions?|lakhs?|crores?|dozens?|(?:one|single|few|several|dozen) (?:percent|per cent)|half|halves|halv(?:ed|ing)|doubl(?:e|ed|es|ing)|twice|thrice|tripl(?:e|ed|es|ing)|quadrupl\\w+|\\w+fold|(?<!\\b(?:this|last|next|per|each|every|the) )quarters?|thirds|(?:a|one) (?:third|fourth|fifth|sixth|tenth|couple|few hundred)|(?:two|three|four|five|six|seven|eight|nine|ten|many|several) times)\\b' +
+      '|[%‰]|\\b\\w+-fold\\b|\\bone (?:dollar|euro|pound|dirham|rupee|riyal|cent)' +
+      `|\\b(?:two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\\w+teen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)\\b(?![ -]${COUNTED}\\b)`,
+    'i',
+  );
 /** Why a comment is thrown away, or null when it may be shown. Only known codes may stand for figures. */
 export function refused(comment, list) {
   const ids = new Set(list.map((f) => f.id)),
     used = [...comment.matchAll(/\{(\w+)\}/g)].map((m) => m[1]),
     unknown = used.find((u) => !ids.has(u)),
     rest = comment.replace(/\{\w+\}/g, '');
-  if (/\d/.test(rest)) return 'It contains a digit that the writer typed.';
+  if (/\p{N}/u.test(rest.normalize('NFKC'))) return 'It contains a digit that the writer typed.';
   if (/[{}]/.test(rest)) return 'It contains a bracket that is not part of a code.';
   if (unknown) return `There is no figure with the code ${unknown}.`;
   if (!used.length) return 'It uses no figure, so nothing backs it up.';
-  return null;
+  const words = mask(rest, list).text;
+  if (AMOUNT.test(words)) return 'It states an amount in words.';
+  if (/(?!\p{Script=Latin})\p{L}/u.test(words)) return 'It holds words in a script that the check cannot read.';
+  return misfit(comment, list);
 }
-/** Keeps a tip only if every figure in it is a known code and the model wrote no numbers of its own. */
-export const trusted = (tips, list) => tips.filter((t) => refused(`${t.title} ${t.text}`, list) === null);
+/** Keeps a tip only if every figure in it is a known code and its words fit the figures, as far as that can be checked. */
+export const trusted = (tips, list) => tips.filter((t) => refused(`${t.title}. ${t.text}`, list) === null);
 /** Puts the amounts in place of the codes. */
 export const fill = (comment, list, currency) =>
   comment.replace(/\{(\w+)\}/g, (_, id) =>

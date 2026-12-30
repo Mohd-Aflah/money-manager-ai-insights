@@ -17,7 +17,7 @@ Opens an export from my Money Manager app, compares each category with its usual
 - Month-by-month spending and repeating payments
 - An estimate of next month's spending, with how far off it was on your own earlier months
 - Plain-language observations and practical steps, from a free model on your own computer or from Claude, which is paid
-- Any AI comment with a typed digit of its own is thrown away. A number in words is not noticed
+- Any AI comment with a number of its own is thrown away, in digits or in English words. So is a comment that puts a figure beside the wrong name or has "more" and "less" the wrong way round, as far as the program can tell
 - Notes, dates and account names are never given to the AI, and the page lists everything that would be
 - Write a comment yourself and see whether the number check lets it through
 
@@ -71,10 +71,10 @@ Your browser reads the file and does the sums. When you ask for an explanation, 
 - A local model needs a few GB of memory and can take minutes for one answer
 - With Claude, category names and totals are sent to Anthropic's API when you ask for comments. With the local model they stay on your computer
 - "Usual" means the average of up to three months before, so it says little when you have only a month or two
-- The estimate needs seven months of data and cannot foresee one-off costs. Its range is the largest past miss, so a month can still fall outside it
+- The estimate needs seven months of data and cannot foresee one-off costs. Its range is made to hold about 8 months in 10, so about 2 in 10 fall outside it. When spending varies more and more, it holds fewer: 57 to 73 in 100 on made-up series
 - A payment counts as repeating when its note matches once a month for three months or more and the amount barely changes
-- A comment that passes the check can still mislead: by a number in words, digits of another script such as Hindi, a code used for the wrong thing, or "above" said for "below"
-- With six whole months, the least it accepts, the range of the estimate is too narrow. On made-up random series it missed the next month about three times in ten
+- A comment that passes the check can still mislead. The check of the words knows English only. In a test with new made-up comments it missed rare words such as "soared", vague shares such as "most of your income", Roman numbers, amounts in Spanish words, and invented reasons and promises
+- The check is strict, so it also throws away some comments that are right, for example when a category is called by another name
 - Not financial advice
 - The default Claude model, Claude Opus 5.6, needs 30-day data retention on the API account
 - Made for one person on one computer. It has no sign-in, so do not put it on a public server

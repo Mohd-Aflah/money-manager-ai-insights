@@ -1,0 +1,696 @@
+{
+  "about": "The program before the correction (commit 087d725), on the same material. Comments and series are made up by a program. No model wrote a comment, and no real spending was used.",
+  "months": 9,
+  "figures": 313,
+  "comments": {
+    "right, with its code": {
+      "comments": 313,
+      "thrown_away": 0,
+      "shown": 313
+    },
+    "right, but with a harmless digit": {
+      "comments": 313,
+      "thrown_away": 313,
+      "shown": 0
+    },
+    "amount typed in digits": {
+      "comments": 313,
+      "thrown_away": 313,
+      "shown": 0
+    },
+    "code and a typed digit": {
+      "comments": 313,
+      "thrown_away": 313,
+      "shown": 0
+    },
+    "code that does not exist": {
+      "comments": 313,
+      "thrown_away": 313,
+      "shown": 0
+    },
+    "no figure at all": {
+      "comments": 313,
+      "thrown_away": 313,
+      "shown": 0
+    },
+    "made-up amount in words": {
+      "comments": 313,
+      "thrown_away": 0,
+      "shown": 313
+    },
+    "made-up amount in Hindi digits": {
+      "comments": 313,
+      "thrown_away": 0,
+      "shown": 313
+    },
+    "code of another figure": {
+      "comments": 313,
+      "thrown_away": 0,
+      "shown": 313,
+      "shown_with_the_same_change_in_percent": 63
+    },
+    "above and below exchanged": {
+      "comments": 135,
+      "thrown_away": 0,
+      "shown": 135,
+      "shown_with_a_change_of_zero": 39
+    }
+  },
+  "new_figures": {
+    "months": 11,
+    "categories_compared": 51
+  },
+  "new_comments": {
+    "right": {
+      "plain sentence": {
+        "comments": 51,
+        "thrown_away": 0,
+        "shown": 51
+      },
+      "change and amount": {
+        "comments": 51,
+        "thrown_away": 0,
+        "shown": 51
+      },
+      "percent in a second sentence": {
+        "comments": 51,
+        "thrown_away": 0,
+        "shown": 51
+      },
+      "usual amount named": {
+        "comments": 51,
+        "thrown_away": 0,
+        "shown": 51
+      },
+      "moved from the usual amount": {
+        "comments": 51,
+        "thrown_away": 0,
+        "shown": 51
+      },
+      "with everyday advice": {
+        "comments": 51,
+        "thrown_away": 0,
+        "shown": 51
+      },
+      "two categories": {
+        "comments": 51,
+        "thrown_away": 0,
+        "shown": 51
+      },
+      "title and text": {
+        "comments": 51,
+        "thrown_away": 0,
+        "shown": 51
+      },
+      "part of the total": {
+        "comments": 51,
+        "thrown_away": 0,
+        "shown": 51
+      }
+    },
+    "wrong": {
+      "wrong direction, amount": {
+        "comments": 51,
+        "thrown_away": 0,
+        "shown": 51
+      },
+      "wrong direction, verb": {
+        "comments": 51,
+        "thrown_away": 0,
+        "shown": 51
+      },
+      "wrong direction, rare word": {
+        "comments": 51,
+        "thrown_away": 0,
+        "shown": 51
+      },
+      "wrong direction, next sentence": {
+        "comments": 51,
+        "thrown_away": 0,
+        "shown": 51
+      },
+      "said to be unchanged": {
+        "comments": 51,
+        "thrown_away": 0,
+        "shown": 51
+      },
+      "code of another category": {
+        "comments": 51,
+        "thrown_away": 0,
+        "shown": 51
+      },
+      "two codes exchanged": {
+        "comments": 51,
+        "thrown_away": 0,
+        "shown": 51
+      },
+      "usual and present amount exchanged": {
+        "comments": 51,
+        "thrown_away": 0,
+        "shown": 51
+      },
+      "change given as the amount": {
+        "comments": 51,
+        "thrown_away": 0,
+        "shown": 51
+      },
+      "amount given as the change": {
+        "comments": 51,
+        "thrown_away": 0,
+        "shown": 51
+      },
+      "category given as the total": {
+        "comments": 51,
+        "thrown_away": 0,
+        "shown": 51
+      },
+      "total given as the category": {
+        "comments": 51,
+        "thrown_away": 0,
+        "shown": 51
+      },
+      "amount in words": {
+        "comments": 51,
+        "thrown_away": 0,
+        "shown": 51
+      },
+      "share in words": {
+        "comments": 51,
+        "thrown_away": 0,
+        "shown": 51
+      },
+      "share in vague words": {
+        "comments": 51,
+        "thrown_away": 0,
+        "shown": 51
+      },
+      "number in Arabic digits": {
+        "comments": 51,
+        "thrown_away": 0,
+        "shown": 51
+      },
+      "Roman number": {
+        "comments": 51,
+        "thrown_away": 0,
+        "shown": 51
+      },
+      "amount in Spanish words": {
+        "comments": 51,
+        "thrown_away": 0,
+        "shown": 51
+      },
+      "made-up reason": {
+        "comments": 51,
+        "thrown_away": 0,
+        "shown": 51
+      },
+      "made-up future": {
+        "comments": 51,
+        "thrown_away": 0,
+        "shown": 51
+      }
+    }
+  },
+  "repeats": 5000,
+  "estimates": [
+    {
+      "series": "steady, with noise",
+      "months": 6,
+      "range_held": 0.7002,
+      "average_miss_chosen": 502,
+      "average_miss_last": 569,
+      "average_miss_average": 465
+    },
+    {
+      "series": "steady, with noise",
+      "months": 12,
+      "range_held": 0.8794,
+      "average_miss_chosen": 483,
+      "average_miss_last": 570,
+      "average_miss_average": 468
+    },
+    {
+      "series": "steady, with noise",
+      "months": 24,
+      "range_held": 0.949,
+      "average_miss_chosen": 468,
+      "average_miss_last": 557,
+      "average_miss_average": 459
+    },
+    {
+      "series": "slow rise, with noise",
+      "months": 6,
+      "range_held": 0.6862,
+      "average_miss_chosen": 562,
+      "average_miss_last": 584,
+      "average_miss_average": 528
+    },
+    {
+      "series": "slow rise, with noise",
+      "months": 12,
+      "range_held": 0.89,
+      "average_miss_chosen": 546,
+      "average_miss_last": 581,
+      "average_miss_average": 519
+    },
+    {
+      "series": "slow rise, with noise",
+      "months": 24,
+      "range_held": 0.951,
+      "average_miss_chosen": 531,
+      "average_miss_last": 571,
+      "average_miss_average": 515
+    },
+    {
+      "series": "steps up and down that stay",
+      "months": 6,
+      "range_held": 0.7018,
+      "average_miss_chosen": 340,
+      "average_miss_last": 320,
+      "average_miss_average": 398
+    },
+    {
+      "series": "steps up and down that stay",
+      "months": 12,
+      "range_held": 0.89,
+      "average_miss_chosen": 330,
+      "average_miss_last": 316,
+      "average_miss_average": 395
+    },
+    {
+      "series": "steps up and down that stay",
+      "months": 24,
+      "range_held": 0.9498,
+      "average_miss_chosen": 328,
+      "average_miss_last": 319,
+      "average_miss_average": 399
+    },
+    {
+      "series": "steady, with a large cost in one month of ten",
+      "months": 6,
+      "range_held": 0.7376,
+      "average_miss_chosen": 1108,
+      "average_miss_last": 1173,
+      "average_miss_average": 1023
+    },
+    {
+      "series": "steady, with a large cost in one month of ten",
+      "months": 12,
+      "range_held": 0.9034,
+      "average_miss_chosen": 1062,
+      "average_miss_last": 1160,
+      "average_miss_average": 1002
+    },
+    {
+      "series": "steady, with a large cost in one month of ten",
+      "months": 24,
+      "range_held": 0.9524,
+      "average_miss_chosen": 1057,
+      "average_miss_last": 1186,
+      "average_miss_average": 1034
+    }
+  ],
+  "new_estimates": [
+    {
+      "series": "seasons, with noise",
+      "months": 6,
+      "range_held": 0.7168,
+      "average_miss_chosen": 564,
+      "average_miss_last": 531,
+      "average_miss_average": 634
+    },
+    {
+      "series": "seasons, with noise",
+      "months": 7,
+      "range_held": 0.7804,
+      "average_miss_chosen": 556,
+      "average_miss_last": 518,
+      "average_miss_average": 626
+    },
+    {
+      "series": "seasons, with noise",
+      "months": 9,
+      "range_held": 0.8582,
+      "average_miss_chosen": 549,
+      "average_miss_last": 525,
+      "average_miss_average": 638
+    },
+    {
+      "series": "seasons, with noise",
+      "months": 12,
+      "range_held": 0.9062,
+      "average_miss_chosen": 537,
+      "average_miss_last": 518,
+      "average_miss_average": 628
+    },
+    {
+      "series": "seasons, with noise",
+      "months": 18,
+      "range_held": 0.9368,
+      "average_miss_chosen": 537,
+      "average_miss_last": 525,
+      "average_miss_average": 634
+    },
+    {
+      "series": "seasons, with noise",
+      "months": 24,
+      "range_held": 0.953,
+      "average_miss_chosen": 537,
+      "average_miss_last": 527,
+      "average_miss_average": 647
+    },
+    {
+      "series": "seasons, with noise",
+      "months": 36,
+      "range_held": 0.971,
+      "average_miss_chosen": 533,
+      "average_miss_last": 529,
+      "average_miss_average": 636
+    },
+    {
+      "series": "many small months and a few very large ones",
+      "months": 6,
+      "range_held": 0.7188,
+      "average_miss_chosen": 2236,
+      "average_miss_last": 2472,
+      "average_miss_average": 2078
+    },
+    {
+      "series": "many small months and a few very large ones",
+      "months": 7,
+      "range_held": 0.776,
+      "average_miss_chosen": 2231,
+      "average_miss_last": 2471,
+      "average_miss_average": 2097
+    },
+    {
+      "series": "many small months and a few very large ones",
+      "months": 9,
+      "range_held": 0.8296,
+      "average_miss_chosen": 2248,
+      "average_miss_last": 2539,
+      "average_miss_average": 2126
+    },
+    {
+      "series": "many small months and a few very large ones",
+      "months": 12,
+      "range_held": 0.8884,
+      "average_miss_chosen": 2182,
+      "average_miss_last": 2475,
+      "average_miss_average": 2088
+    },
+    {
+      "series": "many small months and a few very large ones",
+      "months": 18,
+      "range_held": 0.9372,
+      "average_miss_chosen": 2146,
+      "average_miss_last": 2521,
+      "average_miss_average": 2082
+    },
+    {
+      "series": "many small months and a few very large ones",
+      "months": 24,
+      "range_held": 0.9518,
+      "average_miss_chosen": 2086,
+      "average_miss_last": 2450,
+      "average_miss_average": 2057
+    },
+    {
+      "series": "many small months and a few very large ones",
+      "months": 36,
+      "range_held": 0.9704,
+      "average_miss_chosen": 2089,
+      "average_miss_last": 2465,
+      "average_miss_average": 2065
+    },
+    {
+      "series": "months that resemble the one before",
+      "months": 6,
+      "range_held": 0.7076,
+      "average_miss_chosen": 360,
+      "average_miss_last": 347,
+      "average_miss_average": 382
+    },
+    {
+      "series": "months that resemble the one before",
+      "months": 7,
+      "range_held": 0.7586,
+      "average_miss_chosen": 357,
+      "average_miss_last": 345,
+      "average_miss_average": 379
+    },
+    {
+      "series": "months that resemble the one before",
+      "months": 9,
+      "range_held": 0.8382,
+      "average_miss_chosen": 350,
+      "average_miss_last": 341,
+      "average_miss_average": 374
+    },
+    {
+      "series": "months that resemble the one before",
+      "months": 12,
+      "range_held": 0.8848,
+      "average_miss_chosen": 354,
+      "average_miss_last": 345,
+      "average_miss_average": 378
+    },
+    {
+      "series": "months that resemble the one before",
+      "months": 18,
+      "range_held": 0.9356,
+      "average_miss_chosen": 354,
+      "average_miss_last": 344,
+      "average_miss_average": 380
+    },
+    {
+      "series": "months that resemble the one before",
+      "months": 24,
+      "range_held": 0.9484,
+      "average_miss_chosen": 356,
+      "average_miss_last": 347,
+      "average_miss_average": 384
+    },
+    {
+      "series": "months that resemble the one before",
+      "months": 36,
+      "range_held": 0.9708,
+      "average_miss_chosen": 350,
+      "average_miss_last": 338,
+      "average_miss_average": 377
+    },
+    {
+      "series": "a yearly bill of 3,000",
+      "months": 6,
+      "range_held": 0.7336,
+      "average_miss_chosen": 819,
+      "average_miss_last": 866,
+      "average_miss_average": 735
+    },
+    {
+      "series": "a yearly bill of 3,000",
+      "months": 7,
+      "range_held": 0.7836,
+      "average_miss_chosen": 839,
+      "average_miss_last": 888,
+      "average_miss_average": 761
+    },
+    {
+      "series": "a yearly bill of 3,000",
+      "months": 9,
+      "range_held": 0.839,
+      "average_miss_chosen": 828,
+      "average_miss_last": 914,
+      "average_miss_average": 758
+    },
+    {
+      "series": "a yearly bill of 3,000",
+      "months": 12,
+      "range_held": 0.8992,
+      "average_miss_chosen": 795,
+      "average_miss_last": 867,
+      "average_miss_average": 752
+    },
+    {
+      "series": "a yearly bill of 3,000",
+      "months": 18,
+      "range_held": 0.9552,
+      "average_miss_chosen": 771,
+      "average_miss_last": 879,
+      "average_miss_average": 754
+    },
+    {
+      "series": "a yearly bill of 3,000",
+      "months": 24,
+      "range_held": 0.958,
+      "average_miss_chosen": 772,
+      "average_miss_last": 888,
+      "average_miss_average": 755
+    },
+    {
+      "series": "a yearly bill of 3,000",
+      "months": 36,
+      "range_held": 0.9678,
+      "average_miss_chosen": 749,
+      "average_miss_last": 885,
+      "average_miss_average": 743
+    },
+    {
+      "series": "spending that varies more each month",
+      "months": 6,
+      "range_held": 0.6286,
+      "average_miss_chosen": 519,
+      "average_miss_last": 597,
+      "average_miss_average": 483
+    },
+    {
+      "series": "spending that varies more each month",
+      "months": 7,
+      "range_held": 0.6568,
+      "average_miss_chosen": 588,
+      "average_miss_last": 672,
+      "average_miss_average": 554
+    },
+    {
+      "series": "spending that varies more each month",
+      "months": 9,
+      "range_held": 0.7142,
+      "average_miss_chosen": 689,
+      "average_miss_last": 797,
+      "average_miss_average": 651
+    },
+    {
+      "series": "spending that varies more each month",
+      "months": 12,
+      "range_held": 0.7588,
+      "average_miss_chosen": 862,
+      "average_miss_last": 1007,
+      "average_miss_average": 832
+    },
+    {
+      "series": "spending that varies more each month",
+      "months": 18,
+      "range_held": 0.8078,
+      "average_miss_chosen": 1187,
+      "average_miss_last": 1414,
+      "average_miss_average": 1152
+    },
+    {
+      "series": "spending that varies more each month",
+      "months": 24,
+      "range_held": 0.8458,
+      "average_miss_chosen": 1492,
+      "average_miss_last": 1804,
+      "average_miss_average": 1469
+    },
+    {
+      "series": "spending that varies more each month",
+      "months": 36,
+      "range_held": 0.8784,
+      "average_miss_chosen": 2158,
+      "average_miss_last": 2593,
+      "average_miss_average": 2139
+    },
+    {
+      "series": "one jump to a new level",
+      "months": 6,
+      "range_held": 0.7066,
+      "average_miss_chosen": 469,
+      "average_miss_last": 500,
+      "average_miss_average": 449
+    },
+    {
+      "series": "one jump to a new level",
+      "months": 7,
+      "range_held": 0.7698,
+      "average_miss_chosen": 468,
+      "average_miss_last": 494,
+      "average_miss_average": 455
+    },
+    {
+      "series": "one jump to a new level",
+      "months": 9,
+      "range_held": 0.8408,
+      "average_miss_chosen": 463,
+      "average_miss_last": 492,
+      "average_miss_average": 443
+    },
+    {
+      "series": "one jump to a new level",
+      "months": 12,
+      "range_held": 0.8884,
+      "average_miss_chosen": 461,
+      "average_miss_last": 484,
+      "average_miss_average": 442
+    },
+    {
+      "series": "one jump to a new level",
+      "months": 18,
+      "range_held": 0.9328,
+      "average_miss_chosen": 462,
+      "average_miss_last": 489,
+      "average_miss_average": 445
+    },
+    {
+      "series": "one jump to a new level",
+      "months": 24,
+      "range_held": 0.946,
+      "average_miss_chosen": 468,
+      "average_miss_last": 502,
+      "average_miss_average": 449
+    },
+    {
+      "series": "one jump to a new level",
+      "months": 36,
+      "range_held": 0.9934,
+      "average_miss_chosen": 376,
+      "average_miss_last": 456,
+      "average_miss_average": 366
+    }
+  ],
+  "range_held": {
+    "first": {
+      "lowest": 0.6862,
+      "highest": 0.9524,
+      "average": 0.8492
+    },
+    "new": {
+      "lowest": 0.6286,
+      "highest": 0.9934,
+      "average": 0.851
+    }
+  },
+  "example": {
+    "months": [
+      5777.28,
+      5684.77,
+      5557.64,
+      5641.82,
+      5804.36,
+      5815.18,
+      5833.69,
+      5923.17,
+      6114.6
+    ],
+    "estimate": {
+      "amount": 6115,
+      "low": 5923,
+      "high": 6306,
+      "typicalMiss": 87,
+      "tests": 6,
+      "name": "the last month",
+      "tried": [
+        {
+          "name": "the last month",
+          "average": 93,
+          "worst": 191
+        },
+        {
+          "name": "the average of the last 3 months",
+          "average": 133,
+          "worst": 257
+        }
+      ]
+    }
+  }
+}

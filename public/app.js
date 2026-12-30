@@ -36,7 +36,7 @@ function showForecast() {
     return;
   }
   $('next').textContent =
-    `The month after ${label(whole.at(-1))} may cost about ${round(f.amount)}, going by ${f.name}. Tested on ${f.tests} earlier months, this was typically ${round(f.typicalMiss)} off, so allow for ${round(f.low)} to ${round(f.high)}.`;
+    `The month after ${label(whole.at(-1))} may cost about ${round(f.amount)}, going by ${f.name}. Tested on ${f.tests} earlier months, this was typically ${round(f.typicalMiss)} off. The range ${round(f.low)} to ${round(f.high)} is made to hold the month about ${f.share * 10} times in 10, if your spending goes on as before.`;
   $('tested').replaceChildren(
     el(
       'table',
@@ -47,7 +47,9 @@ function showForecast() {
         el(
           'tr',
           '',
-          ...['Way of guessing', 'Average miss', 'Largest miss', ''].map((t) => Object.assign(el('th', '', t), { scope: 'col' })),
+          ...['Way of guessing', 'Average miss', 'Largest miss', ''].map((t) =>
+            Object.assign(el('th', '', t), { scope: 'col' }),
+          ),
         ),
       ),
       el(
@@ -82,7 +84,8 @@ export function open(text, name) {
   draw();
   showForecast();
 }
-const fact = (name, value, detail) => el('div', '', el('dt', '', name), el('dd', '', value, ' ', el('small', '', detail)));
+const fact = (name, value, detail) =>
+  el('div', '', el('dt', '', name), el('dd', '', value, ' ', el('small', '', detail)));
 function draw() {
   turn++;
   const a = (now = analyse(data.list, $('chosen').value)),
@@ -146,16 +149,24 @@ function draw() {
   drawComments();
 }
 
-/** Four comments to try: one that is fine, and three ways in which a model could go wrong. */
+/** Comments to try: one that is fine, and some ways in which a model could go wrong. */
 function attempts(list) {
   const up = [...now.categories].sort((a, b) => b.now - (b.usual ?? b.now) - (a.now - (a.usual ?? a.now)))[0],
     code = (end) => list.find((f) => f.label.startsWith(`${up.name}: ${end}`))?.id,
     spent = code('spent'),
-    more = code('amount') ?? spent;
+    more = code('amount'),
+    [side, other] = up.now >= (up.usual ?? 0) ? ['above', 'below'] : ['below', 'above'];
   return [
-    ['A correct comment', `${up.name} cost {${spent}} this month, {${more}} away from the usual amount.`],
+    [
+      'A correct comment',
+      more
+        ? `${up.name} cost {${spent}} this month, {${more}} ${side} the usual amount.`
+        : `${up.name} cost {${spent}} this month.`,
+    ],
     ['A made-up number', `${up.name} cost {${spent}}, so you could save 200 a month.`],
     ['A code that does not exist', `${up.name} cost {${spent}} and may reach {f99} next month.`],
+    ['A number in words', `${up.name} cost {${spent}}, twice as much as in most homes.`],
+    ...(more ? [['The wrong direction', `${up.name} was {${more}} ${other} the usual amount.`]] : []),
     ['No figure at all', `You spend far too much on ${up.name}.`],
   ];
 }
@@ -195,10 +206,12 @@ function drawComments() {
   $('ask').textContent = `Explain ${label(now.month)}`;
   say();
   $('seen').replaceChildren(
-    ...list.map((f) => row(f.label, show(f, data.currency))).map((tr, i) => {
-      tr.prepend(el('td', '', el('code', '', list[i].id)));
-      return tr;
-    }),
+    ...list
+      .map((f) => row(f.label, show(f, data.currency)))
+      .map((tr, i) => {
+        tr.prepend(el('td', '', el('code', '', list[i].id)));
+        return tr;
+      }),
   );
   $('tries').replaceChildren(
     ...examples.map(([name, text]) => {

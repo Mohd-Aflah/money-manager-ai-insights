@@ -1,0 +1,91 @@
+{
+  "about": "Factor by which the past miss must be multiplied to hold the wanted share.",
+  "share": 0.8,
+  "repeats": 20000,
+  "used": {
+    "3": 1.3,
+    "4": 1.1
+  },
+  "rows": [
+    {
+      "tests": 3,
+      "series": "steady, with noise",
+      "factor_needed": 1.27
+    },
+    {
+      "tests": 3,
+      "series": "slow rise, with noise",
+      "factor_needed": 1.3
+    },
+    {
+      "tests": 3,
+      "series": "steps up and down that stay",
+      "factor_needed": 1.29
+    },
+    {
+      "tests": 3,
+      "series": "steady, with a large cost in one month of ten",
+      "factor_needed": 1.24
+    },
+    {
+      "tests": 4,
+      "series": "steady, with noise",
+      "factor_needed": 1.08
+    },
+    {
+      "tests": 4,
+      "series": "slow rise, with noise",
+      "factor_needed": 1.08
+    },
+    {
+      "tests": 4,
+      "series": "steps up and down that stay",
+      "factor_needed": 1.08
+    },
+    {
+      "tests": 4,
+      "series": "steady, with a large cost in one month of ten",
+      "factor_needed": 1.03
+    },
+    {
+      "tests": 5,
+      "series": "steady, with noise",
+      "factor_needed": 0.97
+    },
+    {
+      "tests": 5,
+      "series": "slow rise, with noise",
+      "factor_needed": 0.98
+    },
+    {
+      "tests": 5,
+      "series": "steps up and down that stay",
+      "factor_needed": 0.98
+    },
+    {
+      "tests": 5,
+      "series": "steady, with a large cost in one month of ten",
+      "factor_needed": 0.93
+    },
+    {
+      "tests": 6,
+      "series": "steady, with noise",
+      "factor_needed": 0.9
+    },
+    {
+      "tests": 6,
+      "series": "slow rise, with noise",
+      "factor_needed": 0.92
+    },
+    {
+      "tests": 6,
+      "series": "steps up and down that stay",
+      "factor_needed": 0.89
+    },
+    {
+      "tests": 6,
+      "series": "steady, with a large cost in one month of ten",
+      "factor_needed": 0.85
+    }
+  ]
+}

@@ -5,6 +5,7 @@
 | File | Purpose |
 |---|---|
 | `public/money.js` | Reads exports, works out figures, checks AI comments |
+| `public/claims.js` | Compares the words of a comment with the figures behind its codes |
 | `public/forecast.js` | The estimate for next month |
 | `public/app.js` | The page |
 | `public/example.csv` | Made-up example data |
@@ -59,16 +60,27 @@ These paths were tested only against `standin/ollama.js`, a small stand-in that 
 
 1. `facts()` gives each figure a code.
 2. The model writes sentences such as "Eating out cost {f12} this month".
-3. `refused()` finds, and `trusted()` drops, any comment with an unknown code, no code, or a digit the model typed itself.
-4. The page replaces the codes with formatted amounts.
+3. `refused()` finds, and `trusted()` drops, any comment with an unknown code, no code, a digit of any script, or an amount in English words such as "twice" or "twenty". Numbers before a word such as "months" or "payments" are let through.
+4. `misfit()` compares the words with the figures, as listed below.
+5. The page replaces the codes with formatted amounts.
 
 The same check runs on the comments of the local model and of Claude.
 
-This guarantees that an amount put in for a code is real. It cannot guarantee that the words around it are right. A number written in words or in the digits of another script passes, and so does a real code used for the wrong thing.
+`misfit()` throws a comment away when
+
+- a figure of a category stands beside another name, or beside none
+- the usual amount is shown as this month's, or a change as the whole amount, or the other way round
+- a word such as "more", "fell" or "steady" does not fit the figures, or it is not clear what it belongs to
+- a category is called the largest and is not
+- it speaks of last month or last year, for which the model has no figure
+
+This guarantees that an amount put in for a code is real. It cannot guarantee that every word around it is right. The word lists are English and not complete, and a reason or a promise that the model invents is not noticed. `research/check.mjs` counts what passes.
 
 ## How the estimate works
 
-It uses whole months only and leaves out the first month, which an export may start part way through. Two simple methods are tried: repeat the last month, or average the last three. Each one guesses every past month from the months before it, and the method that was closer on average is used. The page shows its typical miss, and a range as wide as its largest miss.
+It uses whole months only and leaves out the first month, which an export may start part way through. Two simple methods are tried: repeat the last month, or average the last three. Each one guesses every past month from the months before it, and the method that was closer on average is used. The page shows its typical miss.
+
+The range is made to hold about 8 next months in 10. Its width is the past miss that a new one should stay under with this share. With only three or four past misses even the largest is too small, so it is multiplied by 1.3 or 1.1. These two numbers come from made-up series (`research/calibrate.mjs`). The share is right only when spending goes on as before.
 
 ## Support
 

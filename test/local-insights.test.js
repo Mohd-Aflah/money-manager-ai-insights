@@ -42,7 +42,7 @@ test('the local model sees only codes, names and totals', async () => {
   reply = { tips: [{ title: 'Food', text: '{f1}' }] };
   await post();
   assert.deepEqual(JSON.parse(ollama.chats.at(-1).messages[1].content), { currency: 'AED', figures: facts });
-  assert.match(ollama.chats.at(-1).messages[0].content, /Never write a digit yourself/);
+  assert.match(ollama.chats.at(-1).messages[0].content, /Never write a digit or an amount in words yourself/);
 });
 test('a wrong form, a cut reply and a missing model are explained', async () => {
   reply = { tips: [{ title: 'Food' }] };
