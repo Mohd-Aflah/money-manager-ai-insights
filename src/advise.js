@@ -1,5 +1,6 @@
 // Asks the model what stands out in the figures. Copyright (c) 2026 Mohammed Aflah. MIT Licence.
 import Anthropic from '@anthropic-ai/sdk';
+import { Local, LocalError } from './local.js';
 import { trusted } from '../public/money.js';
 export const MODEL = process.env.MODEL || 'claude-opus-5-6';
 export class UserError extends Error {}
@@ -39,28 +40,26 @@ export function check(body) {
     throw new UserError('Those figures could not be read.');
   return f.map(({ id, label, value, kind }) => ({ id, label, value, kind }));
 }
-export async function advise(client, body, signal) {
-  const list = check(body),
-    currency = /^[A-Z]{3}$/.test(body.currency) ? body.currency : 'USD',
-    r = await client.beta.messages
-      .stream(
-        {
-          model: MODEL,
-          max_tokens: 16000,
-          betas: ['server-side-fallback-2026-07-01'],
-          fallbacks: 'default',
-          system: SYSTEM,
-          output_config: { effort: 'medium', format: { type: 'json_schema', schema: SCHEMA } },
-          messages: [{ role: 'user', content: JSON.stringify({ currency, figures: list }) }],
-        },
-        { signal },
-      )
-      .finalMessage();
+/** What Claude says about the figures. */
+async function askClaude(client, content, signal) {
+  const r = await client.beta.messages
+    .stream(
+      {
+        model: MODEL,
+        max_tokens: 16000,
+        betas: ['server-side-fallback-2026-07-01'],
+        fallbacks: 'default',
+        system: SYSTEM,
+        output_config: { effort: 'medium', format: { type: 'json_schema', schema: SCHEMA } },
+        messages: [{ role: 'user', content }],
+      },
+      { signal },
+    )
+    .finalMessage();
   if (r.stop_reason === 'refusal') throw new UserError('The model declined to comment on these figures.');
-  let tips;
   try {
     if (r.stop_reason !== 'end_turn') throw 0;
-    tips = JSON.parse(
+    return JSON.parse(
       r.content
         .filter((b) => b.type === 'text')
         .map((b) => b.text)
@@ -69,14 +68,23 @@ export async function advise(client, body, signal) {
   } catch {
     throw new UserError('The answer came back incomplete. Try again.');
   }
+}
+export async function advise(client, body, signal) {
+  const list = check(body),
+    currency = /^[A-Z]{3}$/.test(body.currency) ? body.currency : 'USD',
+    content = JSON.stringify({ currency, figures: list }),
+    tips =
+      client instanceof Local
+        ? (await client.json({ system: SYSTEM, schema: SCHEMA, content, signal })).tips
+        : await askClaude(client, content, signal);
   const good = trusted(tips, list);
   if (!good.length) throw new UserError('The answer did not pass the number check, so it is not shown. Try again.');
   return { tips: good, dropped: tips.length - good.length };
 }
 export function explain(e) {
-  if (e instanceof UserError) return e.message;
+  if (e instanceof UserError || e instanceof LocalError) return e.message;
   if (e?.name === 'CredentialsError')
-    return 'No API key or sign-in was found. Set ANTHROPIC_API_KEY, or run ant auth login, then restart the app.';
+    return 'No API key or sign-in was found. For the free local model, start Ollama. For Claude, set ANTHROPIC_API_KEY or run ant auth login, then restart the app.';
   if (e instanceof Anthropic.AuthenticationError)
     return 'The API key was not accepted. Check ANTHROPIC_API_KEY and restart the app.';
   if (e instanceof Anthropic.RateLimitError) return 'Too many requests right now. Wait a minute and try again.';

@@ -14,7 +14,7 @@
   ],
   "docs": [
     { "slug": "overview", "title": "Overview", "lead": "What the app works out, and why the AI is not allowed to write numbers.", "parts": [["README.md", null], ["README.md", "Features"], ["README.md", "How it works"]] },
-    { "slug": "run", "title": "Run it", "lead": "Use the public page, or run it with AI comments on your computer.", "parts": [["README.md", "Run it"], ["docs/DOCUMENTATION.md", "Getting your export"], ["docs/DOCUMENTATION.md", "Settings"]] },
+    { "slug": "run", "title": "Run it", "lead": "Use the public page, or run it with AI comments on your computer.", "parts": [["README.md", "Run it"], ["docs/DOCUMENTATION.md", "Getting your export"], ["docs/DOCUMENTATION.md", "Settings"], ["docs/DOCUMENTATION.md", "The local model"], ["docs/DOCUMENTATION.md", "Requests"]] },
     { "slug": "checks", "title": "Number check and estimate", "lead": "How a comment is refused, and how the estimate tests itself.", "parts": [["docs/DOCUMENTATION.md", "How the number check works"], ["docs/DOCUMENTATION.md", "How the estimate works"]] },
     { "slug": "code", "title": "Code and tests", "lead": "Where everything is, and what the tests cover.", "parts": [["docs/DOCUMENTATION.md", "Files"], ["README.md", "Test it"]] },
     { "slug": "limits", "title": "Limits", "lead": "What it cannot tell you.", "parts": [["README.md", "Limits"], ["README.md", "Credits"], ["README.md", "Licence and copyright"]] }

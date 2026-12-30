@@ -168,15 +168,32 @@ function judge() {
     why ?? fill($('own').value, list, data.currency),
   );
 }
+/** Who answers on this computer: a free local model or Claude. */
+let ai = { kind: 'none' };
+async function meet() {
+  try {
+    ai = await (await fetch('api/ai')).json();
+  } catch {
+    ai = { kind: 'none', problem: 'The app is not responding. Check that it is still running.' };
+  }
+  say();
+}
+/** Says where the figures go before anything is sent. */
+function say() {
+  $('note').textContent = !LOCAL
+    ? 'This public page has no AI account behind it, so nothing is sent. Run the app on your computer to get comments. The check beside this works here.'
+    : (ai.problem ??
+      (ai.kind === 'local'
+        ? `A free model on this computer (${ai.model}) reads the figures below. Nothing leaves this computer. Small models make more mistakes, and it can take some minutes.`
+        : "Claude reads the figures below, which are sent to Anthropic's API. This costs a little on your API account."));
+}
 function drawComments() {
   const list = facts(now),
     examples = attempts(list);
   $('tips').replaceChildren();
   $('ask').disabled = !LOCAL;
   $('ask').textContent = `Explain ${label(now.month)}`;
-  $('note').textContent = LOCAL
-    ? "Sends the figures below to Anthropic's API. This costs a little on your API account."
-    : 'This public page has no AI account behind it, so nothing is sent. Run the app on your computer to get comments. The check beside this works here.';
+  say();
   $('seen').replaceChildren(
     ...list.map((f) => row(f.label, show(f, data.currency))).map((tr, i) => {
       tr.prepend(el('td', '', el('code', '', list[i].id)));
@@ -204,6 +221,7 @@ $('ask').onclick = async () => {
   $('ask').disabled = true;
   $('ask').textContent = 'Reading the figures';
   try {
+    await meet();
     const r = await fetch('/api/advise', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
@@ -243,4 +261,5 @@ const example = async () => {
   }
 };
 $('example').onclick = example;
+if (LOCAL) await meet();
 await example();
