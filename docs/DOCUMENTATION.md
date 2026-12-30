@@ -14,8 +14,10 @@
 | `src/server.js` | Local web server |
 | `src/files.js` | Hands out the files in `public/` and nothing else |
 | `site/` | Menu, address and chapters of the site, and `build.mjs`, which writes the documentation pages |
+| `docs/PAPER.md` | The research paper: question, method, data, results, limits and references |
 | `standin/` | A stand-in for Ollama, used by the tests |
 | `test/` | Tests |
+| `research/` | Made-up comments and series, to test the number check and the estimate (`check.mjs`), and the results |
 
 ## Getting your export
 
@@ -62,7 +64,7 @@ These paths were tested only against `standin/ollama.js`, a small stand-in that 
 
 The same check runs on the comments of the local model and of Claude.
 
-This guarantees the amounts are real. It cannot guarantee that the words around them are right.
+This guarantees that an amount put in for a code is real. It cannot guarantee that the words around it are right. A number written in words or in the digits of another script passes, and so does a real code used for the wrong thing.
 
 ## How the estimate works
 

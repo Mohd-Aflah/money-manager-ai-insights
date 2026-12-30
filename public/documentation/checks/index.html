@@ -30,7 +30,7 @@
 </div>
 <main id="main" tabindex="-1">
 <div class="docs">
-<aside aria-label="Documentation"><a href="../overview/">Overview</a><a href="../run/">Run it</a><a href="../checks/" aria-current="page">Number check and estimate</a><a href="../code/">Code and tests</a><a href="../limits/">Limits</a></aside>
+<aside aria-label="Documentation"><a href="../overview/">Overview</a><a href="../run/">Run it</a><a href="../checks/" aria-current="page">Number check and estimate</a><a href="../code/">Code and tests</a><a href="../paper/">Research paper</a><a href="../limits/">Limits</a></aside>
 <article class="prose">
 <h1>Number check and estimate</h1>
 <p class="lead">How a comment is refused, and how the estimate tests itself.</p>
@@ -42,7 +42,7 @@
 <li>The page replaces the codes with formatted amounts.</li>
 </ol>
 <p>The same check runs on the comments of the local model and of Claude.</p>
-<p>This guarantees the amounts are real. It cannot guarantee that the words around them are right.</p>
+<p>This guarantees that an amount put in for a code is real. It cannot guarantee that the words around it are right. A number written in words or in the digits of another script passes, and so does a real code used for the wrong thing.</p>
 
 <h2 id="how-the-estimate-works">How the estimate works</h2>
 <p>It uses whole months only and leaves out the first month, which an export may start part way through. Two simple methods are tried: repeat the last month, or average the last three. Each one guesses every past month from the months before it, and the method that was closer on average is used. The page shows its typical miss, and a range as wide as its largest miss.</p>

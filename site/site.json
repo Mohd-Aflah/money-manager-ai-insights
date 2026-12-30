@@ -17,6 +17,7 @@
     { "slug": "run", "title": "Run it", "lead": "Use the public page, or run it with AI comments on your computer.", "parts": [["README.md", "Run it"], ["docs/DOCUMENTATION.md", "Getting your export"], ["docs/DOCUMENTATION.md", "Settings"], ["docs/DOCUMENTATION.md", "The local model"], ["docs/DOCUMENTATION.md", "Requests"]] },
     { "slug": "checks", "title": "Number check and estimate", "lead": "How a comment is refused, and how the estimate tests itself.", "parts": [["docs/DOCUMENTATION.md", "How the number check works"], ["docs/DOCUMENTATION.md", "How the estimate works"]] },
     { "slug": "code", "title": "Code and tests", "lead": "Where everything is, and what the tests cover.", "parts": [["docs/DOCUMENTATION.md", "Files"], ["README.md", "Test it"]] },
+    { "slug": "paper", "title": "Research paper", "lead": "No digits allowed: letting a model comment on spending without letting it write numbers.", "parts": [["docs/PAPER.md", null], ["docs/PAPER.md", "Abstract"], ["docs/PAPER.md", "Introduction"], ["docs/PAPER.md", "Related work"], ["docs/PAPER.md", "Data"], ["docs/PAPER.md", "Method"], ["docs/PAPER.md", "Experiments"], ["docs/PAPER.md", "Results"], ["docs/PAPER.md", "Discussion"], ["docs/PAPER.md", "Limits"], ["docs/PAPER.md", "Ethics and safe use"], ["docs/PAPER.md", "Reproducing this work"], ["docs/PAPER.md", "References"]] },
     { "slug": "limits", "title": "Limits", "lead": "What it cannot tell you.", "parts": [["README.md", "Limits"], ["README.md", "Credits"], ["README.md", "Licence and copyright"]] }
   ]
 }

@@ -2,7 +2,7 @@
 
 Opens an export from my Money Manager app, compares each category with its usual amount, and asks AI what stands out. Every figure is worked out by the program, never by the AI.
 
-**Live:** https://insights.aflah.xyz/ · **Documentation:** https://insights.aflah.xyz/documentation/
+**Live:** https://insights.aflah.xyz/ · **Documentation:** https://insights.aflah.xyz/documentation/ · **Paper:** [docs/PAPER.md](docs/PAPER.md)
 
 ![One month against the usual amounts, example data](docs/pictures/month.png)
 
@@ -17,7 +17,7 @@ Opens an export from my Money Manager app, compares each category with its usual
 - Month-by-month spending and repeating payments
 - An estimate of next month's spending, with how far off it was on your own earlier months
 - Plain-language observations and practical steps, from a free model on your own computer or from Claude, which is paid
-- Any AI comment containing a number of its own is thrown away
+- Any AI comment with a typed digit of its own is thrown away. A number in words is not noticed
 - Notes, dates and account names are never given to the AI, and the page lists everything that would be
 - Write a comment yourself and see whether the number check lets it through
 
@@ -73,6 +73,8 @@ Your browser reads the file and does the sums. When you ask for an explanation, 
 - "Usual" means the average of up to three months before, so it says little when you have only a month or two
 - The estimate needs seven months of data and cannot foresee one-off costs. Its range is the largest past miss, so a month can still fall outside it
 - A payment counts as repeating when its note matches once a month for three months or more and the amount barely changes
+- A comment that passes the check can still mislead: by a number in words, digits of another script such as Hindi, a code used for the wrong thing, or "above" said for "below"
+- With six whole months, the least it accepts, the range of the estimate is too narrow. On made-up random series it missed the next month about three times in ten
 - Not financial advice
 - The default Claude model, Claude Opus 5.6, needs 30-day data retention on the API account
 - Made for one person on one computer. It has no sign-in, so do not put it on a public server
@@ -86,6 +88,7 @@ Your browser reads the file and does the sums. When you ask for an explanation, 
 | [Number check and estimate](https://insights.aflah.xyz/documentation/checks/) | How a comment is refused, and how the estimate tests itself. |
 | [Code and tests](https://insights.aflah.xyz/documentation/code/) | Where everything is, and what the tests cover. |
 | [Limits](https://insights.aflah.xyz/documentation/limits/) | What it cannot tell you. |
+| [Research paper](https://insights.aflah.xyz/documentation/paper/) | Question, method, data, results, failures and references. |
 
 The pages are built from this file and [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md) by `node site/build.mjs`, and the tests fail when they are out of date.
 

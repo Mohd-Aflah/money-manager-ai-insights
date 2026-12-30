@@ -1,0 +1,189 @@
+{
+  "about": "Comments and series are made up by a program. No model wrote a comment, and no real spending was used.",
+  "months": 9,
+  "figures": 313,
+  "comments": {
+    "right, with its code": {
+      "comments": 313,
+      "thrown_away": 0,
+      "shown": 313
+    },
+    "right, but with a harmless digit": {
+      "comments": 313,
+      "thrown_away": 313,
+      "shown": 0
+    },
+    "amount typed in digits": {
+      "comments": 313,
+      "thrown_away": 313,
+      "shown": 0
+    },
+    "code and a typed digit": {
+      "comments": 313,
+      "thrown_away": 313,
+      "shown": 0
+    },
+    "code that does not exist": {
+      "comments": 313,
+      "thrown_away": 313,
+      "shown": 0
+    },
+    "no figure at all": {
+      "comments": 313,
+      "thrown_away": 313,
+      "shown": 0
+    },
+    "made-up amount in words": {
+      "comments": 313,
+      "thrown_away": 0,
+      "shown": 313
+    },
+    "made-up amount in Hindi digits": {
+      "comments": 313,
+      "thrown_away": 0,
+      "shown": 313
+    },
+    "code of another figure": {
+      "comments": 313,
+      "thrown_away": 0,
+      "shown": 313
+    },
+    "above and below exchanged": {
+      "comments": 135,
+      "thrown_away": 0,
+      "shown": 135
+    }
+  },
+  "repeats": 5000,
+  "estimates": [
+    {
+      "series": "steady, with noise",
+      "months": 6,
+      "range_held": 0.7002,
+      "average_miss_chosen": 502,
+      "average_miss_last": 569,
+      "average_miss_average": 465
+    },
+    {
+      "series": "steady, with noise",
+      "months": 12,
+      "range_held": 0.8794,
+      "average_miss_chosen": 483,
+      "average_miss_last": 570,
+      "average_miss_average": 468
+    },
+    {
+      "series": "steady, with noise",
+      "months": 24,
+      "range_held": 0.949,
+      "average_miss_chosen": 468,
+      "average_miss_last": 557,
+      "average_miss_average": 459
+    },
+    {
+      "series": "slow rise, with noise",
+      "months": 6,
+      "range_held": 0.6862,
+      "average_miss_chosen": 562,
+      "average_miss_last": 584,
+      "average_miss_average": 528
+    },
+    {
+      "series": "slow rise, with noise",
+      "months": 12,
+      "range_held": 0.89,
+      "average_miss_chosen": 546,
+      "average_miss_last": 581,
+      "average_miss_average": 519
+    },
+    {
+      "series": "slow rise, with noise",
+      "months": 24,
+      "range_held": 0.951,
+      "average_miss_chosen": 531,
+      "average_miss_last": 571,
+      "average_miss_average": 515
+    },
+    {
+      "series": "steps up and down that stay",
+      "months": 6,
+      "range_held": 0.7018,
+      "average_miss_chosen": 340,
+      "average_miss_last": 320,
+      "average_miss_average": 398
+    },
+    {
+      "series": "steps up and down that stay",
+      "months": 12,
+      "range_held": 0.89,
+      "average_miss_chosen": 330,
+      "average_miss_last": 316,
+      "average_miss_average": 395
+    },
+    {
+      "series": "steps up and down that stay",
+      "months": 24,
+      "range_held": 0.9498,
+      "average_miss_chosen": 328,
+      "average_miss_last": 319,
+      "average_miss_average": 399
+    },
+    {
+      "series": "steady, with a large cost in one month of ten",
+      "months": 6,
+      "range_held": 0.7376,
+      "average_miss_chosen": 1108,
+      "average_miss_last": 1173,
+      "average_miss_average": 1023
+    },
+    {
+      "series": "steady, with a large cost in one month of ten",
+      "months": 12,
+      "range_held": 0.9034,
+      "average_miss_chosen": 1062,
+      "average_miss_last": 1160,
+      "average_miss_average": 1002
+    },
+    {
+      "series": "steady, with a large cost in one month of ten",
+      "months": 24,
+      "range_held": 0.9524,
+      "average_miss_chosen": 1057,
+      "average_miss_last": 1186,
+      "average_miss_average": 1034
+    }
+  ],
+  "example": {
+    "months": [
+      5777.28,
+      5684.77,
+      5557.64,
+      5641.82,
+      5804.36,
+      5815.18,
+      5833.69,
+      5923.17,
+      6114.6
+    ],
+    "estimate": {
+      "amount": 6115,
+      "low": 5923,
+      "high": 6306,
+      "typicalMiss": 87,
+      "tests": 6,
+      "name": "the last month",
+      "tried": [
+        {
+          "name": "the last month",
+          "average": 93,
+          "worst": 191
+        },
+        {
+          "name": "the average of the last 3 months",
+          "average": 133,
+          "worst": 257
+        }
+      ]
+    }
+  }
+}
