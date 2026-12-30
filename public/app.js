@@ -1,5 +1,5 @@
 // The page. Copyright (c) 2026 Mohammed Aflah. MIT Licence.
-import { read, months, analyse, facts, money, show } from './money.js';
+import { read, months, analyse, facts, fill, money, refused, show } from './money.js';
 import { forecast } from './forecast.js';
 const $ = (id) => document.getElementById(id),
   el = (t, c, ...k) => {
@@ -8,8 +8,12 @@ const $ = (id) => document.getElementById(id),
     e.append(...k);
     return e;
   },
+  row = (name, ...cells) =>
+    el('tr', '', Object.assign(el('th', '', name), { scope: 'row' }), ...cells.map((c) => el('td', '', c))),
   label = (m, o = { month: 'long', year: 'numeric' }) =>
-    new Date(m + '-01T00:00Z').toLocaleDateString('en', { ...o, timeZone: 'UTC' });
+    new Date(m + '-01T00:00Z').toLocaleDateString('en', { ...o, timeZone: 'UTC' }),
+  /** The model is asked by the local server, so the public page has none. */
+  LOCAL = ['localhost', '127.0.0.1'].includes(location.hostname);
 const thisMonth = () => {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
@@ -17,17 +21,44 @@ const thisMonth = () => {
 let data = null,
   now = null,
   turn = 0;
+const round = (v) =>
+  new Intl.NumberFormat('en', { style: 'currency', currency: data.currency, maximumFractionDigits: 0 }).format(v);
+
 /** The estimate uses whole months only. The first month is left out, since an export may start part way through it. */
 function showForecast() {
   const whole = months(data.list)
       .slice(1)
       .filter((m) => m < thisMonth()),
-    f = forecast(whole.map((m) => analyse(data.list, m).spent)),
-    m = (v) =>
-      new Intl.NumberFormat('en', { style: 'currency', currency: data.currency, maximumFractionDigits: 0 }).format(v);
-  $('next').textContent = f
-    ? `The month after ${label(whole.at(-1))} may cost about ${m(f.amount)}, going by ${f.name}. Tested on ${f.tests} earlier months, this was typically ${m(f.typicalMiss)} off, so allow for ${m(f.low)} to ${m(f.high)}.`
-    : 'An estimate for next month needs at least seven months of data.';
+    f = forecast(whole.map((m) => analyse(data.list, m).spent));
+  if (!f) {
+    $('next').textContent = 'An estimate for next month needs at least seven months of data.';
+    $('tested').replaceChildren();
+    return;
+  }
+  $('next').textContent =
+    `The month after ${label(whole.at(-1))} may cost about ${round(f.amount)}, going by ${f.name}. Tested on ${f.tests} earlier months, this was typically ${round(f.typicalMiss)} off, so allow for ${round(f.low)} to ${round(f.high)}.`;
+  $('tested').replaceChildren(
+    el(
+      'table',
+      '',
+      el(
+        'thead',
+        '',
+        el(
+          'tr',
+          '',
+          ...['Way of guessing', 'Average miss', 'Largest miss', ''].map((t) => Object.assign(el('th', '', t), { scope: 'col' })),
+        ),
+      ),
+      el(
+        'tbody',
+        '',
+        ...f.tried.map((t, i) =>
+          row(t.name[0].toUpperCase() + t.name.slice(1), round(t.average), round(t.worst), i ? '' : 'Used'),
+        ),
+      ),
+    ),
+  );
 }
 export function open(text, name) {
   try {
@@ -39,39 +70,40 @@ export function open(text, name) {
   const all = months(data.list),
     current = thisMonth(),
     whole = all.filter((m) => m < current);
-  $('month').replaceChildren(
+  $('chosen').replaceChildren(
     ...all.toReversed().map((m) => {
       const o = el('option', '', label(m) + (m === current ? ' (so far)' : ''));
       o.value = m;
       return o;
     }),
   );
-  $('month').value = whole.at(-1) ?? all.at(-1);
-  $('pick').hidden = false;
+  $('chosen').value = whole.at(-1) ?? all.at(-1);
   $('msg').textContent = `Showing ${name}.`;
   draw();
   showForecast();
 }
+const fact = (name, value, detail) => el('div', '', el('dt', '', name), el('dd', '', value, ' ', el('small', '', detail)));
 function draw() {
   turn++;
-  const a = (now = analyse(data.list, $('month').value)),
-    m = (v) => money(v, data.currency);
-  document.querySelector('main').hidden = false;
-  $('tips').replaceChildren();
-  $('ask').disabled = false;
-  $('ask').textContent = 'Explain this month';
-  $('total').textContent = `${m(a.spent)} spent`;
-  const gap = a.usualSpent === null ? 0 : a.spent - a.usualSpent;
-  $('vs').textContent =
-    a.usualSpent === null
-      ? 'No earlier month to compare with'
-      : Math.abs(gap) < 1
-        ? 'About the same as usual'
-        : `${m(Math.abs(gap))} ${gap > 0 ? 'more' : 'less'} than usual`;
-  $('left').textContent = a.left >= 0 ? `${m(a.left)} of income left` : `${m(-a.left)} more than income`;
+  const a = (now = analyse(data.list, $('chosen').value)),
+    m = (v) => money(v, data.currency),
+    gap = a.usualSpent === null ? 0 : a.spent - a.usualSpent;
+  $('sum').replaceChildren(
+    fact(
+      'Spent',
+      m(a.spent),
+      a.usualSpent === null
+        ? 'no earlier month to compare with'
+        : Math.abs(gap) < 1
+          ? 'about the same as usual'
+          : `${m(Math.abs(gap))} ${gap > 0 ? 'more' : 'less'} than usual`,
+    ),
+    fact('Income', m(a.income), ''),
+    a.left >= 0 ? fact('Left over', m(a.left), '') : fact('More than income', m(-a.left), ''),
+  );
   $('keyusual').textContent = a.compared
-    ? `usual, the average of the ${a.compared === 1 ? 'month' : a.compared + ' months'} before`
-    : 'usual (needs an earlier month)';
+    ? `Usual, the average of the ${a.compared === 1 ? 'month' : a.compared + ' months'} before`
+    : 'Usual (needs an earlier month)';
   const top = Math.max(1, ...a.categories.flatMap((c) => [c.now, c.usual ?? 0]));
   $('cats').replaceChildren(
     ...a.categories.map((c) => {
@@ -83,58 +115,94 @@ function draw() {
         t.style.left = (c.usual / top) * 100 + '%';
         track.append(t);
       }
-      const r = el(
+      return el(
         'div',
         'cat',
         el('span', '', c.name),
         track,
-        el('span', '', m(c.now)),
-        el('span', 'tip', c.usual === null ? m(c.now) : `${m(c.now)}, usually ${m(c.usual)}`),
+        el('span', '', m(c.now), ' ', el('small', '', c.usual === null ? '' : `usually ${m(c.usual)}`)),
       );
-      r.tabIndex = 0;
-      return r;
     }),
   );
   const high = Math.max(1, ...a.history.map((h) => h.spent));
   $('hist').replaceChildren(
     ...a.history.map((h) => {
-      const b = el('i'),
-        r = el(
-          'div',
-          'mon' + (h.month === a.month ? ' on' : ''),
-          el('span', 'tip', `${label(h.month)}: ${m(h.spent)}`),
-          b,
-          label(h.month, { month: 'short' }),
-        );
+      const b = el('i');
       b.style.height = (Math.max(0, h.spent) / high) * 78 + '%';
-      r.tabIndex = 0;
-      return r;
+      return el(
+        'div',
+        'mon' + (h.month === a.month ? ' on' : ''),
+        el('small', '', round(h.spent)),
+        b,
+        label(h.month, { month: 'short' }),
+      );
     }),
   );
-  $('rep').hidden = !a.repeating.length;
   $('repeat').replaceChildren(
-    ...a.repeating.map((r) => el('li', '', el('span', '', r.note), el('span', '', m(r.amount)))),
+    ...(a.repeating.length
+      ? a.repeating.map((r) => row(r.note, r.category, m(r.amount), m(r.amount * 12)))
+      : [row('None found', '', '', '')]),
+  );
+  drawComments();
+}
+
+/** Four comments to try: one that is fine, and three ways in which a model could go wrong. */
+function attempts(list) {
+  const up = [...now.categories].sort((a, b) => b.now - (b.usual ?? b.now) - (a.now - (a.usual ?? a.now)))[0],
+    code = (end) => list.find((f) => f.label.startsWith(`${up.name}: ${end}`))?.id,
+    spent = code('spent'),
+    more = code('amount') ?? spent;
+  return [
+    ['A correct comment', `${up.name} cost {${spent}} this month, {${more}} away from the usual amount.`],
+    ['A made-up number', `${up.name} cost {${spent}}, so you could save 200 a month.`],
+    ['A code that does not exist', `${up.name} cost {${spent}} and may reach {f99} next month.`],
+    ['No figure at all', `You spend far too much on ${up.name}.`],
+  ];
+}
+function judge() {
+  const list = facts(now),
+    why = refused($('own').value, list);
+  $('judged').className = 'note ' + (why ? 'bad' : 'good');
+  $('judged').replaceChildren(
+    el('strong', '', why ? 'Thrown away' : 'Shown to you as'),
+    why ?? fill($('own').value, list, data.currency),
   );
 }
-export const tips = (list, f) =>
-  $('tips').replaceChildren(
-    ...list.map((t) => {
-      const fill = (s) =>
-        s.replace(/\{(\w+)\}/g, (_, id) =>
-          show(
-            f.find((x) => x.id === id),
-            data.currency,
-          ),
-        );
-      return el('li', '', el('strong', '', fill(t.title)), fill(t.text));
+function drawComments() {
+  const list = facts(now),
+    examples = attempts(list);
+  $('tips').replaceChildren();
+  $('ask').disabled = !LOCAL;
+  $('ask').textContent = `Explain ${label(now.month)}`;
+  $('note').textContent = LOCAL
+    ? "Sends the figures below to Anthropic's API. This costs a little on your API account."
+    : 'This public page has no AI account behind it, so nothing is sent. Run the app on your computer to get comments. The check beside this works here.';
+  $('seen').replaceChildren(
+    ...list.map((f) => row(f.label, show(f, data.currency))).map((tr, i) => {
+      tr.prepend(el('td', '', el('code', '', list[i].id)));
+      return tr;
     }),
   );
+  $('tries').replaceChildren(
+    ...examples.map(([name, text]) => {
+      const b = Object.assign(el('button', '', name), { type: 'button' });
+      b.onclick = () => {
+        $('own').value = text;
+        judge();
+      };
+      return b;
+    }),
+  );
+  $('own').value = examples[0][1];
+  judge();
+}
+$('own').oninput = judge;
 $('ask').onclick = async () => {
   const f = facts(now),
-    id = ++turn;
+    id = ++turn,
+    name = $('ask').textContent;
   $('ask').disabled = true;
   $('ask').textContent = 'Reading the figures';
-  $('msg').textContent = '';
   try {
     const r = await fetch('/api/advise', {
         method: 'POST',
@@ -144,7 +212,12 @@ $('ask').onclick = async () => {
       j = await r.json();
     if (id !== turn) return;
     if (!r.ok) throw new Error(j.error);
-    tips(j.tips, f);
+    $('tips').replaceChildren(
+      ...j.tips.map((t) =>
+        el('li', '', el('strong', '', fill(t.title, f, data.currency)), fill(t.text, f, data.currency)),
+      ),
+      ...(j.dropped ? [el('p', 'quiet small', `Thrown away by the check: ${j.dropped}.`)] : []),
+    );
   } catch (e) {
     if (id !== turn) return;
     $('tips').replaceChildren(
@@ -152,18 +225,22 @@ $('ask').onclick = async () => {
     );
   }
   $('ask').disabled = false;
-  $('ask').textContent = 'Explain again';
+  $('ask').textContent = name;
 };
-$('month').onchange = draw;
+$('chosen').onchange = draw;
 $('file').onchange = async (e) => {
   const f = e.target.files[0];
   if (f) open(await f.text(), f.name);
   e.target.value = '';
 };
-$('example').onclick = async () => {
+const example = async () => {
   try {
-    open(await (await fetch('/example.csv')).text(), 'made-up example data');
+    const r = await fetch('example.csv');
+    if (!r.ok) throw 0;
+    open(await r.text(), 'example data, which is made up');
   } catch {
     $('msg').textContent = 'The example could not be loaded.';
   }
 };
+$('example').onclick = example;
+await example();

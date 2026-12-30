@@ -2,59 +2,135 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Money Manager insights by Mohammed Aflah</title>
-    <meta name="author" content="Mohammed Aflah" />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23ffb8d2'/><path d='M7 24V15M16 24V8M25 24v-6' stroke='%233b1d8f' stroke-width='5'/></svg>"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- kit -->
+<title>Money Manager AI Insights</title>
+<meta name="description" content="Opens an export of your spending, compares each category with its usual amount, estimates next month, and lets AI comment without letting it write a single number.">
+<meta name="author" content="Mohammed Aflah">
+<link rel="canonical" href="https://insights.aflah.xyz/">
+<meta property="og:title" content="Money Manager AI Insights"><meta property="og:description" content="Opens an export of your spending, compares each category with its usual amount, estimates next month, and lets AI comment without letting it write a single number."><meta property="og:image" content="https://insights.aflah.xyz/kit/preview.png"><meta name="twitter:card" content="summary_large_image">
+<style>html{--h:295}</style>
+<link rel="icon" href="./kit/icon.svg">
+<link rel="stylesheet" href="./kit/kit.css">
+<script src="./kit/kit.js" data-views="month trend repeating comments"></script>
+<!-- end of kit -->
     <link rel="stylesheet" href="style.css" />
   </head>
-  <body>
-    <header>
-      <h1>Where did the money go?</h1>
-      <p>Open an export from Money Manager. The file is read here in your browser.</p>
-      <div class="row">
-        <label class="btn">Open export<input id="file" type="file" accept=".csv,.json" /></label
-        ><button id="example" type="button">Try example data</button
-        ><label id="pick" hidden
-          >Month
-          <select id="month"></select
-        ></label>
-      </div>
-      <p id="msg" role="status"></p>
-    </header>
-    <main hidden>
-      <section id="sum">
-        <p id="total"></p>
-        <p id="vs"></p>
-        <p id="left"></p>
+  <body class="frame">
+    <!-- frame -->
+<a class="skip" href="#main">Skip to the page</a>
+<div class="topbar"><a class="brand" href="./"><img src="./kit/icon.svg" alt="" width="30" height="30"> Money Manager AI Insights</a><button class="btn" type="button" data-menu aria-expanded="false" aria-controls="menu">Menu</button></div>
+<div class="side" id="menu">
+  <a class="brand" href="./"><img src="./kit/icon.svg" alt="" width="30" height="30"> Money Manager AI Insights</a>
+  <nav aria-label="Main">
+    <div><p>Spending</p><a href="./#month" data-for="month"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M216,64H56a8,8,0,0,1,0-16H192a8,8,0,0,0,0-16H56A24,24,0,0,0,32,56V184a24,24,0,0,0,24,24H216a16,16,0,0,0,16-16V80A16,16,0,0,0,216,64Zm0,128H56a8,8,0,0,1-8-8V78.63A23.84,23.84,0,0,0,56,80H216Zm-48-60a12,12,0,1,1,12,12A12,12,0,0,1,168,132Z"/></svg> One month</a><a href="./#trend" data-for="trend"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M232,208a8,8,0,0,1-8,8H32a8,8,0,0,1-8-8V48a8,8,0,0,1,16,0v94.37L90.73,98a8,8,0,0,1,10.07-.38l58.81,44.11L218.73,90a8,8,0,1,1,10.54,12l-64,56a8,8,0,0,1-10.07.38L96.39,114.29,40,163.63V200H224A8,8,0,0,1,232,208Z"/></svg> Trend and estimate</a><a href="./#repeating" data-for="repeating"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,48V96a8,8,0,0,1-8,8H168a8,8,0,0,1,0-16h28.69L182.06,73.37a79.56,79.56,0,0,0-56.13-23.43h-.45A79.52,79.52,0,0,0,69.59,72.71,8,8,0,0,1,58.41,61.27a96,96,0,0,1,135,.79L208,76.69V48a8,8,0,0,1,16,0ZM186.41,183.29a80,80,0,0,1-112.47-.66L59.31,168H88a8,8,0,0,0,0-16H40a8,8,0,0,0-8,8v48a8,8,0,0,0,16,0V179.31l14.63,14.63A95.43,95.43,0,0,0,130,222.06h.53a95.36,95.36,0,0,0,67.07-27.33,8,8,0,0,0-11.18-11.44Z"/></svg> Repeating payments</a></div>
+    <div><p>AI</p><a href="./#comments" data-for="comments"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z"/></svg> Comments and check</a></div>
+    <div><p>Read</p><a href="./documentation/"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"/></svg> Documentation</a><a href="https://github.com/Mohd-Aflah/money-manager-ai-insights"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></svg> Code on GitHub</a></div>
+  </nav>
+  <footer>
+    <button class="btn small" type="button" data-theme-switch>Dark theme</button>
+    <span>Your file is read in this browser. The example data is made up. Not financial advice.</span>
+    <span>© 2026 <a href="https://aflah.xyz">Mohammed Aflah</a><br><a href="mailto:support@aflah.xyz">support@aflah.xyz</a></span>
+  </footer>
+</div>
+<!-- end of frame -->
+    <main id="main" tabindex="-1">
+      <section data-view="month" class="stack">
+        <header class="head">
+          <h1>One month</h1>
+          <p>Each category against its usual amount. Every figure is worked out by the program from your own export.</p>
+        </header>
+        <div class="row tools">
+          <label class="btn file main">Open your export<input id="file" type="file" accept=".csv,.json" /></label>
+          <button id="example" type="button">Use the example</button>
+          <label for="chosen">Month</label><select id="chosen"></select>
+        </div>
+        <p id="msg" role="status" class="quiet small"></p>
+        <section class="panel"><dl class="facts" id="sum"></dl></section>
+        <section class="panel">
+          <h2>By category</h2>
+          <p class="key"><i></i>This month <b></b><span id="keyusual"></span></p>
+          <div id="cats"></div>
+        </section>
       </section>
-      <section>
-        <h2>By category</h2>
-        <p class="key"><i></i>this month <b></b><span id="keyusual"></span></p>
-        <div id="cats"></div>
+      <section data-view="trend" class="stack">
+        <header class="head">
+          <h1>Trend and estimate</h1>
+          <p>Spending month by month, and an estimate of the next one that says how wrong it usually is.</p>
+        </header>
+        <section class="panel">
+          <h2>Month by month</h2>
+          <div id="hist"></div>
+        </section>
+        <section class="panel">
+          <h2>Next month</h2>
+          <p id="next"></p>
+          <div class="scroll" id="tested"></div>
+        </section>
       </section>
-      <section>
-        <h2>Month by month</h2>
-        <div id="hist"></div>
-        <p id="next"></p>
+      <section data-view="repeating" class="stack">
+        <header class="head">
+          <h1>Repeating payments</h1>
+          <p>Payments with the same note, once a month for three months or more, whose amount barely changes.</p>
+        </header>
+        <section class="panel scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Payment</th>
+                <th scope="col">Category</th>
+                <th scope="col">Each month</th>
+                <th scope="col">In a year</th>
+              </tr>
+            </thead>
+            <tbody id="repeat"></tbody>
+          </table>
+        </section>
       </section>
-      <section id="rep">
-        <h2>Repeating payments</h2>
-        <ul id="repeat"></ul>
-      </section>
-      <section id="ai">
-        <h2>What stands out</h2>
-        <p id="note">
-          Sends the category names and totals above to Anthropic's API. Notes, dates and account names are not sent.
-        </p>
-        <button id="ask" type="button">Explain this month</button>
-        <ol id="tips"></ol>
+      <section data-view="comments" class="stack">
+        <header class="head">
+          <h1>Comments and check</h1>
+          <p>
+            Language models get numbers wrong. So the model sees each figure with a code, may only use the code, and any
+            comment with a number of its own is thrown away.
+          </p>
+        </header>
+        <div class="cols">
+          <section class="panel stack">
+            <div>
+              <h2>What stands out</h2>
+              <p id="note" class="quiet"></p>
+            </div>
+            <div class="row"><button id="ask" type="button" class="main">Explain this month</button></div>
+            <ol id="tips"></ol>
+          </section>
+          <section class="panel stack">
+            <div>
+              <h2>Try to fool the check</h2>
+              <p class="quiet">Write a comment as if you were the model. Use the codes from the table below.</p>
+            </div>
+            <label for="own">Comment</label>
+            <textarea id="own" rows="3" spellcheck="false"></textarea>
+            <div class="row" id="tries"></div>
+            <div id="judged" class="note" role="status"></div>
+          </section>
+        </div>
+        <section class="panel scroll">
+          <h2>Everything the model would see</h2>
+          <p class="quiet">Notes, dates and account names never leave this browser.</p>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Code</th>
+                <th scope="col">Meaning</th>
+                <th scope="col">Figure</th>
+              </tr>
+            </thead>
+            <tbody id="seen"></tbody>
+          </table>
+        </section>
       </section>
     </main>
-    <footer><a href="mailto:support@aflah.xyz">© 2026 Mohammed Aflah, support@aflah.xyz</a></footer>
     <script type="module" src="app.js"></script>
   </body>
 </html>

@@ -4,7 +4,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import Anthropic from '@anthropic-ai/sdk';
 import { createServer } from '../src/server.js';
-import { read, months, analyse, facts, trusted, parseCsv } from '../public/money.js';
+import { read, months, analyse, facts, fill, refused, trusted, parseCsv } from '../public/money.js';
 const head = '\uFEFFDate,Type,Amount,Currency,Account,To account,Category,Note\r\n',
   csv =
     head +
@@ -75,7 +75,7 @@ test('tips with invented numbers or codes are dropped', () =>
     1,
   ));
 test('the example file works', () => {
-  const { list } = read(fs.readFileSync(new URL('../examples/example.csv', import.meta.url), 'utf8'));
+  const { list } = read(fs.readFileSync(new URL('../public/example.csv', import.meta.url), 'utf8'));
   assert.equal(months(list).length, 10);
   assert.ok(facts(analyse(list, '2026-11')).length < 80);
 });
@@ -136,4 +136,13 @@ test('a rejected key is explained, and the example is served', async () => {
   code = 401;
   assert.match((await (await post({ facts: f })).json()).error, /ANTHROPIC_API_KEY/);
   assert.equal((await fetch(base + '/example.csv')).status, 200);
+});
+test('a refused comment says why, and a good one gets its amounts', () => {
+  const list = [{ id: 'f1', label: 'Food: spent this month', value: 105, kind: 'money' }];
+  assert.equal(refused('Food cost {f1}.', list), null);
+  assert.match(refused('Food cost {f1}, save 20.', list), /digit/);
+  assert.match(refused('Food may reach {f9}.', list), /code f9/);
+  assert.match(refused('Food {f1} {oops.', list), /bracket/);
+  assert.match(refused('Too much food.', list), /no figure/);
+  assert.equal(fill('Food cost {f1}.', list, 'USD'), 'Food cost $105.00.');
 });

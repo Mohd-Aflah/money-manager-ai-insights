@@ -32,5 +32,7 @@ export function forecast(totals) {
     typicalMiss: Math.round(middle(off)),
     tests: off.length,
     name,
+    // Every method that was tried, the best first, for the page to show.
+    tried: tried.map((t) => ({ name: t.name, average: Math.round(mean(t.off)), worst: Math.round(Math.max(...t.off)) })),
   };
 }

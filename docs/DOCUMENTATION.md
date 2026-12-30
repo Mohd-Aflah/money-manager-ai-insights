@@ -7,9 +7,12 @@
 | `public/money.js` | Reads exports, works out figures, checks AI comments |
 | `public/forecast.js` | The estimate for next month |
 | `public/app.js` | The page |
+| `public/example.csv` | Made-up example data |
+| `public/kit/` | Shared frame, typeface and icons |
 | `src/advise.js` | Asks the model |
 | `src/server.js` | Local web server |
-| `examples/example.csv` | Made-up example data |
+| `src/files.js` | Hands out the files in `public/` and nothing else |
+| `site/` | Menu, address and chapters of the site, and `build.mjs`, which writes the documentation pages |
 | `test/` | Tests |
 
 ## Getting your export
@@ -28,7 +31,7 @@ In Money Manager, open Settings and choose Export transactions (CSV) or Export b
 
 1. `facts()` gives each figure a code.
 2. The model writes sentences such as "Eating out cost {f12} this month".
-3. `trusted()` drops any comment with an unknown code, no code, or a digit the model typed itself.
+3. `refused()` finds, and `trusted()` drops, any comment with an unknown code, no code, or a digit the model typed itself.
 4. The page replaces the codes with formatted amounts.
 
 This guarantees the amounts are real. It cannot guarantee that the words around them are right.

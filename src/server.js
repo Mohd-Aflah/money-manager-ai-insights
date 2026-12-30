@@ -1,19 +1,10 @@
 // Local web server. Copyright (c) 2026 Mohammed Aflah. MIT Licence.
 import http from 'node:http';
-import fs from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import Anthropic from '@anthropic-ai/sdk';
 import { advise, explain, UserError } from './advise.js';
-const PUBLIC = new URL('../public/', import.meta.url),
-  FILES = {
-    '/': ['index.html', 'text/html'],
-    '/app.js': ['app.js', 'text/javascript'],
-    '/money.js': ['money.js', 'text/javascript'],
-    '/forecast.js': ['forecast.js', 'text/javascript'],
-    '/style.css': ['style.css', 'text/css'],
-    '/example.csv': ['../examples/example.csv', 'text/csv'],
-  },
-  MAX = 64 * 1024;
+import { find } from './files.js';
+const MAX = 64 * 1024;
 const parse = (b) => {
   try {
     return JSON.parse(b);
@@ -31,9 +22,9 @@ export const createServer = (client) =>
         return json(403, { error: 'Open this app through localhost.' });
       if (req.method === 'POST' && req.headers.origin && req.headers.origin !== `http://${req.headers.host}`)
         return json(403, { error: 'Request blocked: it came from another site.' });
-      if (req.method === 'GET' && FILES[path]) {
-        const [f, t] = FILES[path];
-        return res.writeHead(200, { 'content-type': t + '; charset=utf-8' }).end(await fs.readFile(new URL(f, PUBLIC)));
+      if (req.method === 'GET') {
+        const file = await find(path);
+        if (file) return res.writeHead(200, { 'content-type': file.type }).end(file.body);
       }
       if (req.method === 'POST' && path === '/api/advise') {
         const parts = [];

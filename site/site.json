@@ -1,0 +1,22 @@
+{
+  "name": "Money Manager AI Insights",
+  "description": "Opens an export of your spending, compares each category with its usual amount, estimates next month, and lets AI comment without letting it write a single number.",
+  "url": "https://insights.aflah.xyz/",
+  "repo": "https://github.com/Mohd-Aflah/money-manager-ai-insights",
+  "hue": 295,
+  "note": "Your file is read in this browser. The example data is made up. Not financial advice.",
+  "packages": ".",
+  "out": "public",
+  "index": "public/index.html",
+  "nav": [
+    { "name": "Spending", "items": [{ "label": "One month", "icon": "wallet", "view": "month" }, { "label": "Trend and estimate", "icon": "line", "view": "trend" }, { "label": "Repeating payments", "icon": "refresh", "view": "repeating" }] },
+    { "name": "AI", "items": [{ "label": "Comments and check", "icon": "shield", "view": "comments" }] }
+  ],
+  "docs": [
+    { "slug": "overview", "title": "Overview", "lead": "What the app works out, and why the AI is not allowed to write numbers.", "parts": [["README.md", null], ["README.md", "Features"], ["README.md", "How it works"]] },
+    { "slug": "run", "title": "Run it", "lead": "Use the public page, or run it with AI comments on your computer.", "parts": [["README.md", "Run it"], ["docs/DOCUMENTATION.md", "Getting your export"], ["docs/DOCUMENTATION.md", "Settings"]] },
+    { "slug": "checks", "title": "Number check and estimate", "lead": "How a comment is refused, and how the estimate tests itself.", "parts": [["docs/DOCUMENTATION.md", "How the number check works"], ["docs/DOCUMENTATION.md", "How the estimate works"]] },
+    { "slug": "code", "title": "Code and tests", "lead": "Where everything is, and what the tests cover.", "parts": [["docs/DOCUMENTATION.md", "Files"], ["README.md", "Test it"]] },
+    { "slug": "limits", "title": "Limits", "lead": "What it cannot tell you.", "parts": [["README.md", "Limits"], ["README.md", "Credits"], ["README.md", "Licence and copyright"]] }
+  ]
+}

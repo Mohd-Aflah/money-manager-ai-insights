@@ -183,12 +183,25 @@ export function facts(a) {
 export const money = (v, currency) => new Intl.NumberFormat('en', { style: 'currency', currency }).format(v);
 export const show = (f, currency) =>
   f.kind === 'percent' ? f.value + '%' : f.kind === 'count' ? String(f.value) : money(f.value, currency);
-/** Keeps a tip only if every figure in it is a known code and the model wrote no numbers of its own. */
-export function trusted(tips, list) {
-  const ids = new Set(list.map((f) => f.id));
-  return tips.filter((t) => {
-    const s = `${t.title} ${t.text}`,
-      used = [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]);
-    return used.length && used.every((u) => ids.has(u)) && !/[\d{}]/.test(s.replace(/\{\w+\}/g, ''));
-  });
+/** Why a comment is thrown away, or null when it may be shown. Only known codes may stand for figures. */
+export function refused(comment, list) {
+  const ids = new Set(list.map((f) => f.id)),
+    used = [...comment.matchAll(/\{(\w+)\}/g)].map((m) => m[1]),
+    unknown = used.find((u) => !ids.has(u)),
+    rest = comment.replace(/\{\w+\}/g, '');
+  if (/\d/.test(rest)) return 'It contains a digit that the writer typed.';
+  if (/[{}]/.test(rest)) return 'It contains a bracket that is not part of a code.';
+  if (unknown) return `There is no figure with the code ${unknown}.`;
+  if (!used.length) return 'It uses no figure, so nothing backs it up.';
+  return null;
 }
+/** Keeps a tip only if every figure in it is a known code and the model wrote no numbers of its own. */
+export const trusted = (tips, list) => tips.filter((t) => refused(`${t.title} ${t.text}`, list) === null);
+/** Puts the amounts in place of the codes. */
+export const fill = (comment, list, currency) =>
+  comment.replace(/\{(\w+)\}/g, (_, id) =>
+    show(
+      list.find((f) => f.id === id),
+      currency,
+    ),
+  );
