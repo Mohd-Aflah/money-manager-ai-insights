@@ -206,6 +206,9 @@ export function refused(comment, list) {
   const words = mask(rest, list).text;
   if (AMOUNT.test(words)) return 'It states an amount in words.';
   if (/(?!\p{Script=Latin})\p{L}/u.test(words)) return 'It holds words in a script that the check cannot read.';
+  // {f1}{f2}, {f1},{f2} and {f1}k would each be shown as one figure that the program never worked out.
+  if (/\p{L}\{\w+\}|\{\w+\}\p{L}|\}[^\s\p{L}{}]*\{/u.test(comment))
+    return 'It joins a figure to a letter or to another figure.';
   return misfit(comment, list);
 }
 /** Keeps a tip only if every figure in it is a known code and its words fit the figures, as far as that can be checked. */

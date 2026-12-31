@@ -76,6 +76,22 @@ test('a figure must stand beside its own name and say what it is', () => {
   thrown(/count/, 'You have {rs} repeating payments.', 'Repeating payments cost {n} in total.');
   thrown(/another time/, 'Bills fell from last month to {b}.');
 });
+test('codes cannot be joined into a figure that the program never worked out', () => {
+  // {n}{n} would be shown as 44, and {rs}{n} as an amount with one more digit.
+  thrown(
+    /joins/,
+    'You have {n}{n} repeating payments.',
+    'You have {n},{n}{n}{n} repeating payments.',
+    'Together your repeating payments cost {rs}{n} each month.',
+    'Your repeating payments could reach {n}k each month.',
+    'You have {n}teen repeating payments.',
+  );
+  shown(
+    'Eating out cost {e} ({ea} more than usual).',
+    'Eating out: {e}, which is {ea} more than usual.',
+    'Eating out cost "{e}", {ep} above your usual {eu}.',
+  );
+});
 test('a category name may hold a number word or another script', () => {
   const own = [f('a', 'Third Place: spent this month', 10), f('c', 'किराया: spent this month', 20)];
   assert.equal(refused('Third Place cost {a}. किराया cost {c}.', own), null);
