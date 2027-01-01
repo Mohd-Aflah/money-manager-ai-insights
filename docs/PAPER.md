@@ -71,7 +71,7 @@ When a sentence can be read in two ways, the comment is refused. Everyday advice
 
 **Estimate.** The same script draws random monthly series with a middle value near 5,000. It gives all months but the last to the estimate, and looks whether the last month lies in the range. The average miss of the chosen method is compared with that of each method used alone, which are the baselines.
 
-Both parts were run with the present program and with the first version, which is commit 087d725 of the repository. In addition, 43 automatic tests run the program against stand-ins for both models.
+Both parts were run with the present program and with the first version, which is commit 087d725 of the repository. In addition, 64 automatic tests run the program against stand-ins for both models.
 
 ## Results
 
